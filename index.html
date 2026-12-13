@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Руслан Халматов - Telegram-боты и ИИ-автоматизация</title>
+  <style>
+    :root {
+      --bg: #0e1014;
+      --surface: #161a21;
+      --border: #252b36;
+      --text: #eef1f5;
+      --muted: #98a2b3;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --tag-bg: #1e293b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 48px 20px 80px; }
+    header { margin-bottom: 56px; }
+    .badge {
+      display: inline-block;
+      font-size: 13px;
+      color: #93c5fd;
+      background: var(--tag-bg);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      border: 1px solid #2a3a52;
+    }
+    h1 { font-size: 36px; line-height: 1.2; font-weight: 700; margin-bottom: 16px; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 650px; margin-bottom: 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: #475569; }
+    section { margin-bottom: 56px; }
+    h2 { font-size: 22px; margin-bottom: 20px; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .card h3 { font-size: 17px; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+    .price { font-size: 16px; font-weight: 600; color: #93c5fd; }
+    .meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .case-list { display: flex; flex-direction: column; gap: 16px; }
+    .case-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .case-card h3 { font-size: 18px; margin-bottom: 10px; }
+    .case-card ul { padding-left: 18px; color: var(--muted); font-size: 14px; margin: 10px 0 14px; }
+    .case-card li { margin-bottom: 6px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .step-num { font-size: 13px; color: #93c5fd; font-weight: 600; margin-bottom: 6px; }
+    .step p { font-size: 14px; color: var(--muted); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 28px; }
+      .wrap { padding: 32px 16px 60px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">Python / Telegram / LLM API</div>
+      <h1>Делаю Telegram-ботов с ИИ и автоматизацию рутины для бизнеса</h1>
+      <p class="lead">
+        Собираю рабочие инструменты под ключ за 2-5 дней: боты поддержки по вашей базе знаний,
+        автоматизация карточек и отзывов WB/Ozon, парсинг и обработка таблиц через нейросети.
+      </p>
+      <div class="cta-row">
+        <!-- Замени YOUR_TELEGRAM на свой реальный username -->
+        <a class="btn btn-primary" href="https://t.me/ruslaann" target="_blank">Написать в Telegram</a>
+        <a class="btn btn-secondary" href="#cases">Посмотреть демо-кейсы</a>
+      </div>
+    </header>
+
+    <section id="services">
+      <h2>Услуги и ориентир по цене</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>ИИ-бот поддержки и заявок</h3>
+          <p>Отвечает клиентам 24/7 строго по вашим ценам и FAQ, не выдумывает лишнего, собирает контакты и шлёт лиды менеджеру.</p>
+          <div class="price">от 5 000 ₽</div>
+          <div class="meta">Срок: 2-3 дня</div>
+        </div>
+        <div class="card">
+          <h3>Автоматизация для WB и Ozon</h3>
+          <p>Генерация SEO-карточек, тезисов для инфографики и человеческих ответов на отзывы - в Telegram-боте или пакетно из CSV/Excel.</p>
+          <div class="price">от 4 000 ₽</div>
+          <div class="meta">Срок: 1-3 дня</div>
+        </div>
+        <div class="card">
+          <h3>Скрипты обработки таблиц и данных</h3>
+          <p>Парсинг сайтов, классификация заявок, суммаризация документов и выгрузок через LLM API с сохранением в Excel / Google Sheets.</p>
+          <div class="price">от 3 500 ₽</div>
+          <div class="meta">Срок: 1-2 дня</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases">
+      <h2>Рабочие демо-проекты</h2>
+      <div class="case-list">
+        <div class="case-card">
+          <h3>1. ИИ-консультант и сборщик заявок в Telegram</h3>
+          <p style="color: var(--muted); font-size: 14px;">
+            Пример для локального сервисного бизнеса (детейлинг-студия). База знаний хранится в обычном текстовом файле, поэтому владелец может менять цены без программиста.
+          </p>
+          <ul>
+            <li>Помнит контекст диалога и отвечает только по актуальному прайсу (защищён от prompt injection и спама).</li>
+            <li>Собирает контакты и задачу клиента, сохраняет всё в SQLite и сразу шлёт заявку админу.</li>
+            <li>Встроенная админка в Telegram: просмотр лидов (/leads), выгрузка в CSV (/export), статистика (/stats) и смена прайса файлом (/setkb) без программиста.</li>
+          </ul>
+          <div class="tags" style="margin-bottom: 14px;">
+            <span class="tag">Python</span>
+            <span class="tag">aiogram 3</span>
+            <span class="tag">SQLite</span>
+            <span class="tag">Docker / VPS</span>
+          </div>
+          <a class="btn btn-secondary" href="https://t.me/garage24_ruslan_demo_bot" target="_blank">Открыть демо-бота в Telegram</a>
+        </div>
+
+        <div class="case-card">
+          <h3>2. Бот и пакетный скрипт для селлеров WB / Ozon</h3>
+          <p style="color: var(--muted); font-size: 14px;">
+            Ускоряет рутину менеджера маркетплейсов в 10 раз: один инструмент для карточек и массовых ответов на отзывы.
+          </p>
+          <ul>
+            <li>По паре строк характеристик собирает SEO-заголовок, описание и 5 буллитов для инфографики.</li>
+            <li>Отвечает на негативные и позитивные отзывы без шаблонных фраз.</li>
+            <li>Пакетная обработка прямо в чате: загружаешь .csv с отзывами и через минуту получаешь готовый файл с ответами.</li>
+          </ul>
+          <div class="tags" style="margin-bottom: 14px;">
+            <span class="tag">Python</span>
+            <span class="tag">aiogram 3</span>
+            <span class="tag">Batch CSV</span>
+            <span class="tag">LLM API</span>
+          </div>
+          <a class="btn btn-secondary" href="https://t.me/wbozon_ruslan_demo_bot" target="_blank">Открыть демо-бота в Telegram</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Как работаем</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01 / Задача</div>
+          <p>Пишешь в Telegram, что нужно автоматизировать. За 15 минут прикидываем формат и фиксируем цену.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02 / Демо</div>
+          <p>Показываю рабочий прототип на твоих реальных данных или прайсе.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03 / Запуск</div>
+          <p>Передаю код, помогаю запустить на сервере или у тебя на ПК и даю короткую инструкцию.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>Руслан Халматов - автоматизация и боты на Python</div>
+      <a class="btn btn-primary" href="https://t.me/ruslaann" target="_blank">Обсудить задачу</a>
+    </footer>
+  </div>
+</body>
+</html>
