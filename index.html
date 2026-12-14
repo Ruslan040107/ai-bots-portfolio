@@ -3,330 +3,857 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Руслан Халматов - Telegram-боты, ИИ-автоматизация и карточки WB/Ozon</title>
+  <title>Руслан Халматов — Telegram-боты, автоматизация и карточки WB/Ozon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0e1014;
-      --surface: #161a21;
-      --border: #252b36;
-      --text: #eef1f5;
-      --muted: #98a2b3;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
-      --tag-bg: #1e293b;
+      --bg: #f6f4ef;
+      --paper: #ffffff;
+      --sand: #ece8df;
+      --ink: #151412;
+      --muted: #5f5c56;
+      --line: #dfdbd2;
+      --accent: #c84b28;
+      --accent-dark: #a63b1d;
+      --live: #15803d;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      color: var(--ink);
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 920px; margin: 0 auto; padding: 48px 20px 80px; }
-    header { margin-bottom: 52px; }
-    .badge {
-      display: inline-block;
-      font-size: 13px;
-      color: #93c5fd;
-      background: var(--tag-bg);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-      border: 1px solid #2a3a52;
+
+    a { color: inherit; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 28px;
     }
-    h1 { font-size: 36px; line-height: 1.18; font-weight: 700; margin-bottom: 16px; }
-    .lead { font-size: 18px; color: var(--muted); max-width: 680px; margin-bottom: 26px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn {
-      display: inline-block;
-      padding: 12px 22px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: 600;
+
+    /* Top bar */
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 244, 239, 0.92);
+      backdrop-filter: blur(10px);
+    }
+
+    .topbar-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-weight: 700;
       font-size: 15px;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      letter-spacing: -0.02em;
+      text-decoration: none;
     }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      color: var(--muted);
     }
-    .btn-secondary:hover { border-color: #475569; }
-    section { margin-bottom: 56px; }
-    h2 { font-size: 23px; margin-bottom: 18px; font-weight: 600; }
-    .section-note { font-size: 14px; color: var(--muted); margin: -10px 0 20px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
+
+    .nav a {
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .nav a:hover { color: var(--ink); }
+
+    .nav-cta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--ink) !important;
+      padding: 8px 14px;
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--ink);
+      color: var(--paper) !important;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 64px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 48px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 4.6vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+
+    .hero-lead {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 32px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 7px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn-dark:hover {
+      background: var(--accent);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink);
+    }
+
+    .spec-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 22px 24px;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .spec-row:first-child { padding-top: 0; }
+    .spec-row:last-child { border-bottom: 0; padding-bottom: 0; }
+
+    .spec-key { color: var(--muted); }
+    .spec-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: right;
+    }
+
+    /* Sections */
+    section {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(24px, 3vw, 32px);
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .sec-sub {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 360px;
+    }
+
+    /* Architectural service table */
+    .service-list {
+      border-top: 1px solid var(--ink);
+    }
+
+    .service-item {
+      display: grid;
+      grid-template-columns: 48px 1.2fr 1.6fr auto;
+      gap: 24px;
+      align-items: baseline;
+      padding: 22px 12px;
+      border-bottom: 1px solid var(--line);
+      transition: background 0.15s ease;
+    }
+
+    .service-item:hover {
+      background: var(--paper);
+    }
+
+    .s-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .s-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .s-desc {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .s-meta {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .s-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .s-time {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .work {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .work:hover {
+      transform: translateY(-4px);
+      border-color: var(--ink);
+    }
+
+    .work-media {
+      aspect-ratio: 3 / 4;
+      background: #18181b;
+      overflow: hidden;
+    }
+
+    .work-media.square {
+      aspect-ratio: 3 / 4;
+      display: flex;
+      align-items: center;
+      background: #151412;
+    }
+
+    .work img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .work-media.square img {
+      object-fit: contain;
+    }
+
+    .work-meta {
+      padding: 12px 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .work-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .work-type {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Live projects grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .proj {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 28px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 20px;
     }
-    .card h3 { font-size: 17px; margin-bottom: 8px; }
-    .card p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
-    .price { font-size: 16px; font-weight: 600; color: #93c5fd; }
-    .meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
-    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
-    .shot {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+
+    .proj-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
     }
-    .shot:hover { transform: translateY(-3px); border-color: #475569; }
-    .shot img { width: 100%; height: 270px; object-fit: cover; display: block; }
-    .shot-cap { padding: 10px 12px; font-size: 13px; color: var(--muted); }
-    .case-list { display: flex; flex-direction: column; gap: 16px; }
-    .case-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-    }
-    .case-card h3 { font-size: 18px; margin-bottom: 10px; }
-    .case-card p { color: var(--muted); font-size: 14px; }
-    .case-card ul { padding-left: 18px; color: var(--muted); font-size: 14px; margin: 10px 0 16px; }
-    .case-card li { margin-bottom: 6px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .tag {
-      font-size: 12px;
+
+    .proj-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
       color: var(--muted);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 3px 10px;
-      border-radius: 6px;
     }
-    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
-    .step {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--live);
     }
-    .step-num { font-size: 13px; color: #93c5fd; font-weight: 600; margin-bottom: 6px; }
-    .step p { font-size: 14px; color: var(--muted); }
-    .modal {
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--live);
+    }
+
+    .proj h3 {
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .proj p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .proj ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .proj li {
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .proj li::before {
+      content: "-";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .proj-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 2px;
+      width: fit-content;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .proj-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Process */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    .step-col {
+      border-top: 2px solid var(--ink);
+      padding-top: 18px;
+    }
+
+    .step-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .step-col h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .step-col p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      padding: 64px 0 72px;
+    }
+
+    .footer-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .footer-box h2 {
+      font-size: clamp(24px, 3vw, 34px);
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .footer-box p {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .footer-bottom {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Lightbox */
+    .lightbox {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.88);
+      background: rgba(20, 20, 19, 0.9);
       z-index: 100;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 24px;
+      cursor: zoom-out;
     }
-    .modal.open { display: flex; }
-    .modal img { max-width: 100%; max-height: 90vh; border-radius: 12px; }
-    footer {
-      border-top: 1px solid var(--border);
-      padding-top: 28px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      color: var(--muted);
-      font-size: 14px;
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 96%;
+      max-height: 92vh;
+      border-radius: 8px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
     }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .service-item { grid-template-columns: 36px 1fr auto; }
+      .s-desc { grid-column: 2 / -1; margin-top: -12px; }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .projects-grid { grid-template-columns: 1fr; }
+      .process-grid { grid-template-columns: 1fr; gap: 24px; }
+    }
+
     @media (max-width: 600px) {
-      h1 { font-size: 27px; }
-      .wrap { padding: 32px 16px 60px; }
+      .container { padding: 0 18px; }
+      .nav a:not(.nav-cta) { display: none; }
+      .hero { padding: 48px 0; }
+      section { padding: 48px 0; }
+      .service-item { grid-template-columns: 1fr; gap: 6px; padding: 18px 4px; }
+      .s-num { display: none; }
+      .s-desc { grid-column: auto; margin-top: 0; }
+      .s-meta { text-align: left; margin-top: 6px; display: flex; gap: 12px; align-items: baseline; }
+      .gallery-grid { gap: 12px; }
+      .proj { padding: 20px; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="badge">Быстро от 1 дня · Без посредников · Официально (самозанятый)</div>
-      <h1>Telegram-боты с ИИ, автоматизация рутины и карточки WB / Ozon под ключ</h1>
-      <p class="lead">
-        Помогаю бизнесу и селлерам экономить часы работы каждый день: делаю ботов поддержки 24/7,
-        переношу прайсы в Excel, настраиваю парсинг и собираю продающую ИИ-инфографику.
-        Простые задачи закрываю за 1 день.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://t.me/ruslaann" target="_blank">Написать в Telegram</a>
-        <a class="btn btn-secondary" href="#gallery">Карточки WB/Ozon</a>
-        <a class="btn btn-secondary" href="#cases">Живые боты 24/7</a>
-      </div>
-    </header>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#">Руслан Халматов</a>
+      <nav class="nav">
+        <a href="#services">Услуги</a>
+        <a href="#gallery">Карточки WB/Ozon</a>
+        <a href="#projects">Живые боты</a>
+        <a class="nav-cta" href="https://t.me/ruslaann" target="_blank">@ruslaann</a>
+      </nav>
+    </div>
+  </header>
 
-    <section id="services">
-      <h2>Услуги и цены</h2>
-      <p class="section-note">Точную стоимость и срок фиксирую за 15 минут в переписке, без лишних созвонов.</p>
-      <div class="grid">
-        <div class="card">
+  <main>
+    <div class="container">
+      <section class="hero">
+        <div class="hero-grid">
           <div>
-            <h3>ИИ-бот поддержки и заявок</h3>
-            <p>Отвечает клиентам 24/7 строго по вашему прайсу, собирает контакты и сразу шлёт заявки вам в Telegram.</p>
+            <div class="eyebrow">Боты · Автоматизация · Карточки WB / Ozon</div>
+            <h1>Делаю Telegram-ботов, скрипты и карточки товаров под ключ</h1>
+            <p class="hero-lead">
+              Убираю рутину в бизнесе и на маркетплейсах: настраиваю ботов поддержки 24/7,
+              переношу прайсы в Excel, парсю данные и оформляю продающую инфографику.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn-dark" href="https://t.me/ruslaann" target="_blank">Обсудить задачу в Telegram</a>
+              <a class="btn btn-outline" href="#projects">Покликать живых ботов</a>
+            </div>
           </div>
-          <div>
-            <div class="price">от 2 500 ₽</div>
-            <div class="meta">Срок: 1-3 дня</div>
-          </div>
-        </div>
-        <div class="card">
-          <div>
-            <h3>Карточки и ИИ-инфографика WB / Ozon</h3>
-            <p>Продающие слайды, студийные фото товара, бенто-вёрстка, SEO-описания и пакетные ответы на отзывы.</p>
-          </div>
-          <div>
-            <div class="price">от 1 500 ₽</div>
-            <div class="meta">Срок: 1 день</div>
-          </div>
-        </div>
-        <div class="card">
-          <div>
-            <h3>Парсинг сайтов и Excel-таблицы</h3>
-            <p>Сбор каталогов, цен и баз данных, очистка таблиц, массовая генерация описаний через ИИ.</p>
-          </div>
-          <div>
-            <div class="price">от 1 500 ₽</div>
-            <div class="meta">Срок: 1 день</div>
-          </div>
-        </div>
-        <div class="card">
-          <div>
-            <h3>PDF-прайсы и счета в Excel</h3>
-            <p>Автоматический перенос артикулов и цен из кривых PDF и фото поставщиков в чистую таблицу с наценкой.</p>
-          </div>
-          <div>
-            <div class="price">от 3 000 ₽</div>
-            <div class="meta">Срок: 1-2 дня</div>
-          </div>
-        </div>
-        <div class="card">
-          <div>
-            <h3>ИИ-контроль звонков менеджеров</h3>
-            <p>Разбор записей звонков и чатов по вашему чек-листу с отчётом владельцу в Telegram. Без дорогих подписок.</p>
-          </div>
-          <div>
-            <div class="price">от 5 000 ₽</div>
-            <div class="meta">Срок: 2-3 дня</div>
-          </div>
-        </div>
-        <div class="card">
-          <div>
-            <h3>ИИ-радар объявлений и заказов 24/7</h3>
-            <p>Мониторинг нужных сайтов и Telegram-каналов с фильтром спама и мгновенными алертами в Telegram.</p>
-          </div>
-          <div>
-            <div class="price">от 4 000 ₽</div>
-            <div class="meta">Срок: 1-2 дня</div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section id="gallery">
-      <h2>Примеры карточек и ИИ-визуала для WB / Ozon</h2>
-      <p class="section-note">Нажмите на любую картинку, чтобы рассмотреть детали и типографику в полном размере.</p>
-      <div class="gallery">
-        <div class="shot" onclick="openModal('img/glasses_bento.jpg')">
-          <img src="img/glasses_bento.jpg" alt="Премиум бенто-карточка очков WB">
-          <div class="shot-cap">Очки WB - премиум бенто-карточка</div>
+          <aside class="spec-box">
+            <div class="spec-row">
+              <span class="spec-key">Срок простых задач</span>
+              <span class="spec-val">от 1 дня</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Формат связи</span>
+              <span class="spec-val">чат, без созвонов</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Тест до оплаты</span>
+              <span class="spec-val">на ваших данных</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Оформление</span>
+              <span class="spec-val">самозанятый (чек)</span>
+            </div>
+          </aside>
         </div>
-        <div class="shot" onclick="openModal('img/glasses_model.jpg')">
-          <img src="img/glasses_model.jpg" alt="ИИ-фотосессия очков на модели">
-          <div class="shot-cap">Очки WB - ИИ-съёмка на модели</div>
-        </div>
-        <div class="shot" onclick="openModal('img/wb_mug_main.jpg')">
-          <img src="img/wb_mug_main.jpg" alt="Главный слайд термокружки WB">
-          <div class="shot-cap">Термокружка - главный слайд 3:4</div>
-        </div>
-        <div class="shot" onclick="openModal('img/wb_mug_benefits.jpg')">
-          <img src="img/wb_mug_benefits.jpg" alt="Слайд преимуществ термокружки WB">
-          <div class="shot-cap">Термокружка - слайд преимуществ</div>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="cases">
-      <h2>Живые боты 24/7 и готовые проекты</h2>
-      <div class="case-list">
-        <div class="case-card">
-          <h3>1. ИИ-консультант и приёмник заявок в Telegram (работает 24/7)</h3>
-          <p>Готовое решение для сервисного бизнеса. Можно прямо сейчас зайти, спросить про цены и оставить тестовую заявку.</p>
-          <ul>
-            <li>Отвечает строго по вашему прайсу без фантазий и защищён от спама.</li>
-            <li>Сохраняет заявки в базу и сразу пересылает их владельцу в Telegram.</li>
-            <li>Удобная админка в чате: список заявок, выгрузка в Excel/CSV и обновление прайса файлом без программиста.</li>
-          </ul>
-          <a class="btn btn-secondary" href="https://t.me/garage24_ruslan_demo_bot" target="_blank">Попробовать бота в Telegram</a>
+      <section id="services">
+        <div class="sec-head">
+          <h2>Услуги и цены</h2>
+          <p class="sec-sub">Называю точную цену и срок за 15 минут в переписке, без скрытых доплат.</p>
         </div>
 
-        <div class="case-card">
-          <h3>2. Помощник для селлеров WB / Ozon (работает 24/7)</h3>
-          <p>Ускоряет рутину по карточкам и отзывам в 10 раз - без ежемесячных подписок на дорогие сервисы.</p>
-          <ul>
-            <li>Собирает SEO-заголовок, описание и 5 тезисов для инфографики по паре характеристик.</li>
-            <li>Пишет живые ответы на негативные и позитивные отзывы без шаблонов.</li>
-            <li>Принимает файл CSV прямо в Telegram и через минуту возвращает готовый файл с ответами.</li>
-          </ul>
-          <a class="btn btn-secondary" href="https://t.me/wbozon_ruslan_demo_bot" target="_blank">Попробовать бота в Telegram</a>
+        <div class="service-list">
+          <div class="service-item">
+            <span class="s-num">01</span>
+            <div class="s-title">ИИ-бот поддержки и заявок</div>
+            <div class="s-desc">Отвечает клиентам 24/7 строго по вашему прайсу, собирает контакты и шлёт заявки в Telegram. Прайс меняется файлом.</div>
+            <div class="s-meta">
+              <div class="s-price">от 2 500 ₽</div>
+              <div class="s-time">1-3 дня</div>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <span class="s-num">02</span>
+            <div class="s-title">Карточки и ИИ-инфографика WB / Ozon</div>
+            <div class="s-desc">Студийные фото товара, бенто-вёрстка, 5 продающих слайдов 3:4, SEO-описания и автоответы на отзывы.</div>
+            <div class="s-meta">
+              <div class="s-price">от 1 500 ₽</div>
+              <div class="s-time">1 день</div>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <span class="s-num">03</span>
+            <div class="s-title">Парсинг сайтов и Excel-таблицы</div>
+            <div class="s-desc">Сбор каталогов, цен и открытых баз, очистка и объединение таблиц, массовая генерация текстов.</div>
+            <div class="s-meta">
+              <div class="s-price">от 1 500 ₽</div>
+              <div class="s-time">1 день</div>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <span class="s-num">04</span>
+            <div class="s-title">PDF-прайсы и счета в чистый Excel</div>
+            <div class="s-desc">Перенос артикулов, остатков и цен из кривых PDF и фото поставщиков в единую таблицу с наценкой.</div>
+            <div class="s-meta">
+              <div class="s-price">от 3 000 ₽</div>
+              <div class="s-time">1-2 дня</div>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <span class="s-num">05</span>
+            <div class="s-title">ИИ-контроль звонков менеджеров</div>
+            <div class="s-desc">Разбор записей звонков и переписок по вашему чек-листу с кратким отчётом владельцу в Telegram.</div>
+            <div class="s-meta">
+              <div class="s-price">от 5 000 ₽</div>
+              <div class="s-time">2-3 дня</div>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <span class="s-num">06</span>
+            <div class="s-title">ИИ-радар объявлений и заказов 24/7</div>
+            <div class="s-desc">Мониторинг нужных сайтов и Telegram-каналов с фильтром спама и мгновенными алертами в чат.</div>
+            <div class="s-meta">
+              <div class="s-price">от 4 000 ₽</div>
+              <div class="s-time">1-2 дня</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery">
+        <div class="sec-head">
+          <h2>Примеры карточек WB / Ozon</h2>
+          <p class="sec-sub">Нажмите на любую работу, чтобы открыть в полном размере.</p>
         </div>
 
-        <div class="case-card">
-          <h3>3. B2B-автоматизации: PDF в Excel, контроль звонков и радар заказов</h3>
-          <p>Набор готовых инструментов, которые адаптирую под конкретный бизнес за 1-2 дня:</p>
-          <ul>
-            <li>Автоперенос прайсов поставщиков из PDF и фото в чистый Excel с расчётом наценки.</li>
-            <li>ИИ-анализ звонков и чатов менеджеров по чек-листу с оценкой и отчётом в Telegram.</li>
-            <li>Снайпер новых заказов и объявлений с фильтрацией спама и мгновенными уведомлениями.</li>
-          </ul>
+        <div class="gallery-grid">
+          <figure class="work" onclick="openLightbox('img/glasses_bento.jpg')">
+            <div class="work-media square">
+              <img src="img/glasses_bento.jpg" alt="Бенто-карточка очков для Wildberries">
+            </div>
+            <figcaption class="work-meta">
+              <div class="work-title">Очки UV400 - бенто-слайд</div>
+              <div class="work-type">WB / Ozon · Инфографика</div>
+            </figcaption>
+          </figure>
+
+          <figure class="work" onclick="openLightbox('img/glasses_model.jpg')">
+            <div class="work-media">
+              <img src="img/glasses_model.jpg" alt="ИИ-фотосессия очков на модели">
+            </div>
+            <figcaption class="work-meta">
+              <div class="work-title">Очки - ИИ-съёмка на модели</div>
+              <div class="work-type">WB / Ozon · Lookbook</div>
+            </figcaption>
+          </figure>
+
+          <figure class="work" onclick="openLightbox('img/wb_mug_main.jpg')">
+            <div class="work-media">
+              <img src="img/wb_mug_main.jpg" alt="Главный слайд термокружки">
+            </div>
+            <figcaption class="work-meta">
+              <div class="work-title">Термокружка - главный слайд</div>
+              <div class="work-type">WB / Ozon · 3:4</div>
+            </figcaption>
+          </figure>
+
+          <figure class="work" onclick="openLightbox('img/wb_mug_benefits.jpg')">
+            <div class="work-media">
+              <img src="img/wb_mug_benefits.jpg" alt="Слайд преимуществ термокружки">
+            </div>
+            <figcaption class="work-meta">
+              <div class="work-title">Термокружка - преимущества</div>
+              <div class="work-type">WB / Ozon · 3:4</div>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="sec-head">
+          <h2>Живые боты и проекты</h2>
+          <p class="sec-sub">Обоих ботов можно открыть прямо сейчас и проверить в работе.</p>
         </div>
 
-        <div class="case-card">
-          <h3>4. Алгоритмический бэктестер и 3D-разработка (пет-проекты)</h3>
-          <p>Помимо коммерческих заказов, делаю сложные технические проекты с нуля:</p>
-          <ul>
-            <li><strong>Crypto Quant:</strong> бэктестер и виртуальный торговый бот на данных биржи Bybit с честным учётом комиссий, проскальзывания, стоп-лоссов и алертами в Telegram.</li>
-            <li><strong>3D-шутер на Unity:</strong> собственный игровой проект (C# / Unity) с физикой, управлением и логикой матчей.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+        <div class="projects-grid">
+          <article class="proj">
+            <div>
+              <div class="proj-top">
+                <span class="proj-kicker">Telegram-бот для бизнеса</span>
+                <span class="live-pill"><span class="live-dot"></span>Работает 24/7</span>
+              </div>
+              <h3>ИИ-консультант и приёмник заявок</h3>
+              <p>Пример для локального сервисного бизнеса: отвечает по прайсу и сразу передаёт лиды менеджеру.</p>
+              <ul>
+                <li>Помнит контекст и не выдумывает цены.</li>
+                <li>Собирает контакты, сохраняет в базу и шлёт заявку админу.</li>
+                <li>Прайс обновляется прямо в чате файлом, без программиста.</li>
+              </ul>
+            </div>
+            <a class="proj-link" href="https://t.me/garage24_ruslan_demo_bot" target="_blank">Открыть @garage24_ruslan_demo_bot ↗</a>
+          </article>
 
-    <section>
-      <h2>Как работаем</h2>
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">01 / Задача в чат</div>
-          <p>Пишете в Telegram суть задачи. За 15 минут в переписке фиксируем цену и срок - без лишних созвонов.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">02 / Тест на ваших данных</div>
-          <p>Делаю мини-демо на вашем прайсе, таблице или фото товара, чтобы вы сразу видели качество.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">03 / Готовый результат</div>
-          <p>Передаю готовые файлы или бота, помогаю запустить 24/7 и даю простую инструкцию.</p>
-        </div>
-      </div>
-    </section>
+          <article class="proj">
+            <div>
+              <div class="proj-top">
+                <span class="proj-kicker">Инструмент для селлеров</span>
+                <span class="live-pill"><span class="live-dot"></span>Работает 24/7</span>
+              </div>
+              <h3>Помощник для WB и Ozon</h3>
+              <p>Закрывает рутину по текстам карточек и ответам на отзывы без ежемесячных подписок.</p>
+              <ul>
+                <li>SEO-заголовок, описание и 5 тезисов по паре характеристик.</li>
+                <li>Живые ответы на негативные и позитивные отзывы.</li>
+                <li>Пакетная обработка CSV прямо в чате Telegram.</li>
+              </ul>
+            </div>
+            <a class="proj-link" href="https://t.me/wbozon_ruslan_demo_bot" target="_blank">Открыть @wbozon_ruslan_demo_bot ↗</a>
+          </article>
 
-    <footer>
-      <div>Руслан Халматов · Боты, ИИ-автоматизация и карточки WB/Ozon</div>
-      <a class="btn btn-primary" href="https://t.me/ruslaann" target="_blank">Обсудить задачу в Telegram</a>
-    </footer>
+          <article class="proj">
+            <div>
+              <div class="proj-top">
+                <span class="proj-kicker">B2B-автоматизация</span>
+              </div>
+              <h3>PDF в Excel, контроль звонков и радар заказов</h3>
+              <p>Готовые модули, которые быстро адаптирую под процессы конкретной компании за 1-2 дня.</p>
+              <ul>
+                <li>Разбор прайсов и счетов из PDF/фото в чистую таблицу с наценкой.</li>
+                <li>Авторазбор звонков менеджеров по чек-листу с отчётом в Telegram.</li>
+                <li>Снайпер свежих объявлений и тендеров с фильтром спама.</li>
+              </ul>
+            </div>
+            <a class="proj-link" href="https://t.me/ruslaann" target="_blank">Запросить тест на ваших данных ↗</a>
+          </article>
+
+          <article class="proj">
+            <div>
+              <div class="proj-top">
+                <span class="proj-kicker">Собственные пет-проекты</span>
+              </div>
+              <h3>Алготрейдинг-бэктестер и 3D-игра на Unity</h3>
+              <p>Технические проекты, собранные с нуля:</p>
+              <ul>
+                <li><strong>Crypto Quant:</strong> бэктестер и виртуальный торговый бот на данных биржи Bybit с учётом комиссий, проскальзывания и стоп-лоссов.</li>
+                <li><strong>3D FPS на Unity:</strong> собственный игровой проект с физикой, управлением и логикой матчей.</li>
+              </ul>
+            </div>
+            <a class="proj-link" href="https://github.com/Ruslan040107" target="_blank">Профиль GitHub ↗</a>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head">
+          <h2>Как строится работа</h2>
+          <p class="sec-sub">Просто, по шагам и без лишней бюрократии.</p>
+        </div>
+
+        <div class="process-grid">
+          <div class="step-col">
+            <div class="step-code">01 / Оценка в чате</div>
+            <h3>Фиксируем задачу и цену</h3>
+            <p>Описываете задачу в Telegram - за 15 минут прикидываем формат, точный бюджет и срок.</p>
+          </div>
+          <div class="step-col">
+            <div class="step-code">02 / Живой тест</div>
+            <h3>Показываю на ваших данных</h3>
+            <p>Собираю рабочий прототип на вашем прайсе, таблице или фото товара, чтобы сразу оценить качество.</p>
+          </div>
+          <div class="step-col">
+            <div class="step-code">03 / Запуск</div>
+            <h3>Передаю результат под ключ</h3>
+            <p>Отдаю готовые файлы или бота, помогаю запустить 24/7 и выдаю чек самозанятого.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="footer-box">
+          <div>
+            <h2>Есть задача на автоматизацию или карточки?</h2>
+            <p>Напишите в Telegram - отвечу быстро и предложу конкретное решение.</p>
+          </div>
+          <a class="btn btn-dark" href="https://t.me/ruslaann" target="_blank">Написать @ruslaann</a>
+        </div>
+
+        <div class="footer-bottom">
+          <span>Руслан Халматов · Москва / Удалённо</span>
+          <span>Telegram: @ruslaann</span>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightbox-img" src="" alt="Просмотр работы">
   </div>
 
-  <div class="modal" id="modal" onclick="this.classList.remove('open')">
-    <img id="modal-img" src="" alt="Просмотр работы">
-  </div>
   <script>
-    function openModal(src) {
-      document.getElementById('modal-img').src = src;
-      document.getElementById('modal').classList.add('open');
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
     }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    });
   </script>
 </body>
 </html>
