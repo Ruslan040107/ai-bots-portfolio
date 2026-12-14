@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Руслан Халматов - Telegram-боты и ИИ-автоматизация</title>
+  <title>Руслан Халматов - Telegram-боты, ИИ-автоматизация и карточки WB/Ozon</title>
   <style>
     :root {
       --bg: #0e1014;
@@ -23,8 +23,8 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 880px; margin: 0 auto; padding: 48px 20px 80px; }
-    header { margin-bottom: 56px; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 48px 20px 80px; }
+    header { margin-bottom: 52px; }
     .badge {
       display: inline-block;
       font-size: 13px;
@@ -35,8 +35,8 @@
       margin-bottom: 18px;
       border: 1px solid #2a3a52;
     }
-    h1 { font-size: 36px; line-height: 1.2; font-weight: 700; margin-bottom: 16px; }
-    .lead { font-size: 18px; color: var(--muted); max-width: 650px; margin-bottom: 28px; }
+    h1 { font-size: 36px; line-height: 1.18; font-weight: 700; margin-bottom: 16px; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 680px; margin-bottom: 26px; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
     .btn {
       display: inline-block;
@@ -56,18 +56,34 @@
     }
     .btn-secondary:hover { border-color: #475569; }
     section { margin-bottom: 56px; }
-    h2 { font-size: 22px; margin-bottom: 20px; font-weight: 600; }
+    h2 { font-size: 23px; margin-bottom: 18px; font-weight: 600; }
+    .section-note { font-size: 14px; color: var(--muted); margin: -10px 0 20px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
     .card h3 { font-size: 17px; margin-bottom: 8px; }
-    .card p { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+    .card p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
     .price { font-size: 16px; font-weight: 600; color: #93c5fd; }
     .meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+    .shot {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .shot:hover { transform: translateY(-3px); border-color: #475569; }
+    .shot img { width: 100%; height: 270px; object-fit: cover; display: block; }
+    .shot-cap { padding: 10px 12px; font-size: 13px; color: var(--muted); }
     .case-list { display: flex; flex-direction: column; gap: 16px; }
     .case-card {
       background: var(--surface);
@@ -76,9 +92,10 @@
       padding: 24px;
     }
     .case-card h3 { font-size: 18px; margin-bottom: 10px; }
-    .case-card ul { padding-left: 18px; color: var(--muted); font-size: 14px; margin: 10px 0 14px; }
+    .case-card p { color: var(--muted); font-size: 14px; }
+    .case-card ul { padding-left: 18px; color: var(--muted); font-size: 14px; margin: 10px 0 16px; }
     .case-card li { margin-bottom: 6px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .tag {
       font-size: 12px;
       color: var(--muted);
@@ -96,6 +113,18 @@
     }
     .step-num { font-size: 13px; color: #93c5fd; font-weight: 600; margin-bottom: 6px; }
     .step p { font-size: 14px; color: var(--muted); }
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal.open { display: flex; }
+    .modal img { max-width: 100%; max-height: 90vh; border-radius: 12px; }
     footer {
       border-top: 1px solid var(--border);
       padding-top: 28px;
@@ -108,7 +137,7 @@
       font-size: 14px;
     }
     @media (max-width: 600px) {
-      h1 { font-size: 28px; }
+      h1 { font-size: 27px; }
       .wrap { padding: 32px 16px 60px; }
     }
   </style>
@@ -116,100 +145,152 @@
 <body>
   <div class="wrap">
     <header>
-      <div class="badge">Python / Telegram / LLM API</div>
-      <h1>Делаю Telegram-ботов с ИИ и автоматизацию рутины для бизнеса</h1>
+      <div class="badge">Быстро от 1 дня · Без посредников · Официально (самозанятый)</div>
+      <h1>Telegram-боты с ИИ, автоматизация рутины и карточки WB / Ozon под ключ</h1>
       <p class="lead">
-        Собираю рабочие инструменты под ключ за 2-5 дней: боты поддержки по вашей базе знаний,
-        автоматизация карточек и отзывов WB/Ozon, парсинг и обработка таблиц через нейросети.
+        Помогаю бизнесу и селлерам экономить часы работы каждый день: делаю ботов поддержки 24/7,
+        переношу прайсы в Excel, настраиваю парсинг и собираю продающую ИИ-инфографику.
+        Простые задачи закрываю за 1 день.
       </p>
       <div class="cta-row">
-        <!-- Замени YOUR_TELEGRAM на свой реальный username -->
         <a class="btn btn-primary" href="https://t.me/ruslaann" target="_blank">Написать в Telegram</a>
-        <a class="btn btn-secondary" href="#cases">Посмотреть демо-кейсы</a>
+        <a class="btn btn-secondary" href="#gallery">Карточки WB/Ozon</a>
+        <a class="btn btn-secondary" href="#cases">Живые боты 24/7</a>
       </div>
     </header>
 
     <section id="services">
-      <h2>Услуги и ориентир по цене</h2>
+      <h2>Услуги и цены</h2>
+      <p class="section-note">Точную стоимость и срок фиксирую за 15 минут в переписке, без лишних созвонов.</p>
       <div class="grid">
         <div class="card">
-          <h3>ИИ-бот поддержки и заявок</h3>
-          <p>Отвечает клиентам 24/7 строго по вашим ценам и FAQ, не выдумывает лишнего, собирает контакты и шлёт лиды менеджеру.</p>
-          <div class="price">от 5 000 ₽</div>
-          <div class="meta">Срок: 2-3 дня</div>
+          <div>
+            <h3>ИИ-бот поддержки и заявок</h3>
+            <p>Отвечает клиентам 24/7 строго по вашему прайсу, собирает контакты и сразу шлёт заявки вам в Telegram.</p>
+          </div>
+          <div>
+            <div class="price">от 2 500 ₽</div>
+            <div class="meta">Срок: 1-3 дня</div>
+          </div>
         </div>
         <div class="card">
-          <h3>Автоматизация для WB и Ozon</h3>
-          <p>Генерация SEO-карточек, тезисов для инфографики и человеческих ответов на отзывы - в Telegram-боте или пакетно из CSV/Excel.</p>
-          <div class="price">от 4 000 ₽</div>
-          <div class="meta">Срок: 1-3 дня</div>
+          <div>
+            <h3>Карточки и ИИ-инфографика WB / Ozon</h3>
+            <p>Продающие слайды, студийные фото товара, бенто-вёрстка, SEO-описания и пакетные ответы на отзывы.</p>
+          </div>
+          <div>
+            <div class="price">от 1 500 ₽</div>
+            <div class="meta">Срок: 1 день</div>
+          </div>
         </div>
         <div class="card">
-          <h3>Скрипты обработки таблиц и данных</h3>
-          <p>Парсинг сайтов, классификация заявок, суммаризация документов и выгрузок через LLM API с сохранением в Excel / Google Sheets.</p>
-          <div class="price">от 1 500 ₽</div>
-          <div class="meta">Срок: 1-2 дня</div>
+          <div>
+            <h3>Парсинг сайтов и Excel-таблицы</h3>
+            <p>Сбор каталогов, цен и баз данных, очистка таблиц, массовая генерация описаний через ИИ.</p>
+          </div>
+          <div>
+            <div class="price">от 1 500 ₽</div>
+            <div class="meta">Срок: 1 день</div>
+          </div>
         </div>
         <div class="card">
-          <h3>PDF-прайсы и счета в чистый Excel</h3>
-          <p>ИИ-извлечение артикулов, цен и остатков из кривых PDF, сканов и фото поставщиков в единую таблицу с автонаценкой.</p>
-          <div class="price">от 3 000 ₽</div>
-          <div class="meta">Срок: 1-3 дня</div>
+          <div>
+            <h3>PDF-прайсы и счета в Excel</h3>
+            <p>Автоматический перенос артикулов и цен из кривых PDF и фото поставщиков в чистую таблицу с наценкой.</p>
+          </div>
+          <div>
+            <div class="price">от 3 000 ₽</div>
+            <div class="meta">Срок: 1-2 дня</div>
+          </div>
         </div>
         <div class="card">
-          <h3>ИИ-контроль звонков менеджеров</h3>
-          <p>Авторазбор аудиозаписей и переписок отдела продаж по чек-листу из 5-7 пунктов с отчётом владельцу в Telegram. Без дорогих подписок.</p>
-          <div class="price">от 5 000 ₽</div>
-          <div class="meta">Срок: 2-4 дня</div>
+          <div>
+            <h3>ИИ-контроль звонков менеджеров</h3>
+            <p>Разбор записей звонков и чатов по вашему чек-листу с отчётом владельцу в Telegram. Без дорогих подписок.</p>
+          </div>
+          <div>
+            <div class="price">от 5 000 ₽</div>
+            <div class="meta">Срок: 2-3 дня</div>
+          </div>
         </div>
         <div class="card">
-          <h3>ИИ-радар объявлений и заказов 24/7</h3>
-          <p>Мониторинг Telegram-чатов, RSS и сайтов с ИИ-фильтром мусора и мгновенными уведомлениями о выгодных вариантах в Telegram.</p>
-          <div class="price">от 4 000 ₽</div>
-          <div class="meta">Срок: 2-3 дня</div>
+          <div>
+            <h3>ИИ-радар объявлений и заказов 24/7</h3>
+            <p>Мониторинг нужных сайтов и Telegram-каналов с фильтром спама и мгновенными алертами в Telegram.</p>
+          </div>
+          <div>
+            <div class="price">от 4 000 ₽</div>
+            <div class="meta">Срок: 1-2 дня</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <h2>Примеры карточек и ИИ-визуала для WB / Ozon</h2>
+      <p class="section-note">Нажмите на любую картинку, чтобы рассмотреть детали и типографику в полном размере.</p>
+      <div class="gallery">
+        <div class="shot" onclick="openModal('img/glasses_bento.jpg')">
+          <img src="img/glasses_bento.jpg" alt="Премиум бенто-карточка очков WB">
+          <div class="shot-cap">Очки WB - премиум бенто-карточка</div>
+        </div>
+        <div class="shot" onclick="openModal('img/glasses_model.jpg')">
+          <img src="img/glasses_model.jpg" alt="ИИ-фотосессия очков на модели">
+          <div class="shot-cap">Очки WB - ИИ-съёмка на модели</div>
+        </div>
+        <div class="shot" onclick="openModal('img/wb_mug_main.jpg')">
+          <img src="img/wb_mug_main.jpg" alt="Главный слайд термокружки WB">
+          <div class="shot-cap">Термокружка - главный слайд 3:4</div>
+        </div>
+        <div class="shot" onclick="openModal('img/wb_mug_benefits.jpg')">
+          <img src="img/wb_mug_benefits.jpg" alt="Слайд преимуществ термокружки WB">
+          <div class="shot-cap">Термокружка - слайд преимуществ</div>
         </div>
       </div>
     </section>
 
     <section id="cases">
-      <h2>Рабочие демо-проекты</h2>
+      <h2>Живые боты 24/7 и готовые проекты</h2>
       <div class="case-list">
         <div class="case-card">
-          <h3>1. ИИ-консультант и сборщик заявок в Telegram</h3>
-          <p style="color: var(--muted); font-size: 14px;">
-            Пример для локального сервисного бизнеса (детейлинг-студия). База знаний хранится в обычном текстовом файле, поэтому владелец может менять цены без программиста.
-          </p>
+          <h3>1. ИИ-консультант и приёмник заявок в Telegram (работает 24/7)</h3>
+          <p>Готовое решение для сервисного бизнеса. Можно прямо сейчас зайти, спросить про цены и оставить тестовую заявку.</p>
           <ul>
-            <li>Помнит контекст диалога и отвечает только по актуальному прайсу (защищён от prompt injection и спама).</li>
-            <li>Собирает контакты и задачу клиента, сохраняет всё в SQLite и сразу шлёт заявку админу.</li>
-            <li>Встроенная админка в Telegram: просмотр лидов (/leads), выгрузка в CSV (/export), статистика (/stats) и смена прайса файлом (/setkb) без программиста.</li>
+            <li>Отвечает строго по вашему прайсу без фантазий и защищён от спама.</li>
+            <li>Сохраняет заявки в базу и сразу пересылает их владельцу в Telegram.</li>
+            <li>Удобная админка в чате: список заявок, выгрузка в Excel/CSV и обновление прайса файлом без программиста.</li>
           </ul>
-          <div class="tags" style="margin-bottom: 14px;">
-            <span class="tag">Python</span>
-            <span class="tag">aiogram 3</span>
-            <span class="tag">SQLite</span>
-            <span class="tag">Docker / VPS</span>
-          </div>
-          <a class="btn btn-secondary" href="https://t.me/garage24_ruslan_demo_bot" target="_blank">Открыть демо-бота в Telegram</a>
+          <a class="btn btn-secondary" href="https://t.me/garage24_ruslan_demo_bot" target="_blank">Попробовать бота в Telegram</a>
         </div>
 
         <div class="case-card">
-          <h3>2. Бот и пакетный скрипт для селлеров WB / Ozon</h3>
-          <p style="color: var(--muted); font-size: 14px;">
-            Ускоряет рутину менеджера маркетплейсов в 10 раз: один инструмент для карточек и массовых ответов на отзывы.
-          </p>
+          <h3>2. Помощник для селлеров WB / Ozon (работает 24/7)</h3>
+          <p>Ускоряет рутину по карточкам и отзывам в 10 раз - без ежемесячных подписок на дорогие сервисы.</p>
           <ul>
-            <li>По паре строк характеристик собирает SEO-заголовок, описание и 5 буллитов для инфографики.</li>
-            <li>Отвечает на негативные и позитивные отзывы без шаблонных фраз.</li>
-            <li>Пакетная обработка прямо в чате: загружаешь .csv с отзывами и через минуту получаешь готовый файл с ответами.</li>
+            <li>Собирает SEO-заголовок, описание и 5 тезисов для инфографики по паре характеристик.</li>
+            <li>Пишет живые ответы на негативные и позитивные отзывы без шаблонов.</li>
+            <li>Принимает файл CSV прямо в Telegram и через минуту возвращает готовый файл с ответами.</li>
           </ul>
-          <div class="tags" style="margin-bottom: 14px;">
-            <span class="tag">Python</span>
-            <span class="tag">aiogram 3</span>
-            <span class="tag">Batch CSV</span>
-            <span class="tag">LLM API</span>
-          </div>
-          <a class="btn btn-secondary" href="https://t.me/wbozon_ruslan_demo_bot" target="_blank">Открыть демо-бота в Telegram</a>
+          <a class="btn btn-secondary" href="https://t.me/wbozon_ruslan_demo_bot" target="_blank">Попробовать бота в Telegram</a>
+        </div>
+
+        <div class="case-card">
+          <h3>3. B2B-автоматизации: PDF в Excel, контроль звонков и радар заказов</h3>
+          <p>Набор готовых инструментов, которые адаптирую под конкретный бизнес за 1-2 дня:</p>
+          <ul>
+            <li>Автоперенос прайсов поставщиков из PDF и фото в чистый Excel с расчётом наценки.</li>
+            <li>ИИ-анализ звонков и чатов менеджеров по чек-листу с оценкой и отчётом в Telegram.</li>
+            <li>Снайпер новых заказов и объявлений с фильтрацией спама и мгновенными уведомлениями.</li>
+          </ul>
+        </div>
+
+        <div class="case-card">
+          <h3>4. Алгоритмический бэктестер и 3D-разработка (пет-проекты)</h3>
+          <p>Помимо коммерческих заказов, делаю сложные технические проекты с нуля:</p>
+          <ul>
+            <li><strong>Crypto Quant:</strong> бэктестер и виртуальный торговый бот на данных биржи Bybit с честным учётом комиссий, проскальзывания, стоп-лоссов и алертами в Telegram.</li>
+            <li><strong>3D-шутер на Unity:</strong> собственный игровой проект (C# / Unity) с физикой, управлением и логикой матчей.</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -218,24 +299,34 @@
       <h2>Как работаем</h2>
       <div class="steps">
         <div class="step">
-          <div class="step-num">01 / Задача</div>
-          <p>Пишешь в Telegram, что нужно автоматизировать. За 15 минут прикидываем формат и фиксируем цену.</p>
+          <div class="step-num">01 / Задача в чат</div>
+          <p>Пишете в Telegram суть задачи. За 15 минут в переписке фиксируем цену и срок - без лишних созвонов.</p>
         </div>
         <div class="step">
-          <div class="step-num">02 / Демо</div>
-          <p>Показываю рабочий прототип на твоих реальных данных или прайсе.</p>
+          <div class="step-num">02 / Тест на ваших данных</div>
+          <p>Делаю мини-демо на вашем прайсе, таблице или фото товара, чтобы вы сразу видели качество.</p>
         </div>
         <div class="step">
-          <div class="step-num">03 / Запуск</div>
-          <p>Передаю код, помогаю запустить на сервере или у тебя на ПК и даю короткую инструкцию.</p>
+          <div class="step-num">03 / Готовый результат</div>
+          <p>Передаю готовые файлы или бота, помогаю запустить 24/7 и даю простую инструкцию.</p>
         </div>
       </div>
     </section>
 
     <footer>
-      <div>Руслан Халматов - автоматизация и боты на Python</div>
-      <a class="btn btn-primary" href="https://t.me/ruslaann" target="_blank">Обсудить задачу</a>
+      <div>Руслан Халматов · Боты, ИИ-автоматизация и карточки WB/Ozon</div>
+      <a class="btn btn-primary" href="https://t.me/ruslaann" target="_blank">Обсудить задачу в Telegram</a>
     </footer>
   </div>
+
+  <div class="modal" id="modal" onclick="this.classList.remove('open')">
+    <img id="modal-img" src="" alt="Просмотр работы">
+  </div>
+  <script>
+    function openModal(src) {
+      document.getElementById('modal-img').src = src;
+      document.getElementById('modal').classList.add('open');
+    }
+  </script>
 </body>
 </html>
