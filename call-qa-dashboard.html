@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ИИ-контроль качества звонков (Дашборд РОПа) - Руслан Халматов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070709;
+      --surface: #111116;
+      --surface-2: #171720;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f5f5f7;
+      --muted: #9898a6;
+      --accent: #d8ff4a;
+      --accent-ink: #0a0b05;
+      --good: #34d399;
+      --bad: #fb7185;
+      --amber: #fbbf24;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+    }
+
+    .back { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .back:hover { color: var(--text); }
+
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(155, 123, 255, 0.14);
+      border: 1px solid rgba(155, 123, 255, 0.32);
+      color: #c4b5fd;
+    }
+
+    h1 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: clamp(22px, 3.3vw, 36px);
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .lead { color: var(--muted); font-size: 15px; max-width: 700px; margin-bottom: 24px; }
+
+    .call-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .call-tab {
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .call-tab:hover { border-color: rgba(255, 255, 255, 0.25); }
+    .call-tab.active {
+      border-color: var(--accent);
+      background: rgba(216, 255, 74, 0.06);
+    }
+
+    .ct-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+    }
+
+    .score-pill {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .score-low { background: rgba(251, 113, 133, 0.16); color: var(--bad); }
+    .score-mid { background: rgba(251, 191, 36, 0.16); color: var(--amber); }
+    .score-high { background: rgba(52, 211, 153, 0.16); color: var(--good); }
+
+    .ct-title { font-weight: 700; font-size: 15px; margin-bottom: 2px; }
+    .ct-sub { font-size: 12px; color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+    }
+
+    .wave-box {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 54px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .wave-bar {
+      flex: 1;
+      border-radius: 4px;
+      background: rgba(216, 255, 74, 0.45);
+      transition: height 0.35s ease;
+    }
+
+    .transcript {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .line {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .line.good {
+      background: rgba(52, 211, 153, 0.08);
+      border-color: rgba(52, 211, 153, 0.28);
+    }
+
+    .line.bad {
+      background: rgba(251, 113, 133, 0.08);
+      border-color: rgba(251, 113, 133, 0.3);
+    }
+
+    .line-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .tag-ok { color: var(--good); }
+    .tag-err { color: var(--bad); }
+
+    .score-big {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 40px;
+      line-height: 1;
+      margin: 6px 0 18px;
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .chk {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .chk-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .advice-box {
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(216, 255, 74, 0.07);
+      border: 1px solid rgba(216, 255, 74, 0.25);
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .advice-box strong {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    @media (max-width: 860px) {
+      .call-tabs { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back" href="index.html">← Назад в портфолио Руслана</a>
+      <span class="badge">AI CALL QA DASHBOARD DEMO</span>
+    </div>
+
+    <h1>ИИ-контроль качества звонков менеджеров</h1>
+    <p class="lead">
+      Нажмите на любой звонок ниже - нейросеть автоматически расшифровывает аудио, подсвечивает ошибки,
+      оценивает менеджера по чек-листу и присылает краткий отчёт владельцу в Telegram. Без ежемесячных подписок.
+    </p>
+
+    <div class="call-tabs" id="tabs"></div>
+
+    <div class="grid">
+      <div class="panel">
+        <div class="wave-box" id="wave"></div>
+        <div class="transcript" id="transcript"></div>
+      </div>
+
+      <div class="panel" style="background: var(--surface-2);">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); text-transform: uppercase;">Итоговая оценка ИИ</div>
+        <div class="score-big" id="bigScore">1 / 5</div>
+
+        <div class="checklist" id="checklist"></div>
+
+        <div class="advice-box">
+          <strong>Вердикт для владельца (уходит в Telegram)</strong>
+          <div id="verdict"></div>
+        </div>
+
+        <a class="btn" href="https://t.me/ruslaann?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%9F%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D0%BB%20%D0%B4%D0%B0%D1%88%D0%B1%D0%BE%D1%80%D0%B4%20%D0%98%D0%98-%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D1%8F%20%D0%B7%D0%B2%D0%BE%D0%BD%D0%BA%D0%BE%D0%B2.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B8%D1%82%D1%8C%20%D1%82%D0%B0%D0%BA%D0%BE%D0%B9%20%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%BE%D1%82%D0%B4%D0%B5%D0%BB%D0%B0%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6." target="_blank">Внедрить в свой отдел продаж (от 5 000 ₽) ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var CALLS = [
+      {
+        id: 'leak',
+        manager: 'Менеджер Алексей',
+        title: 'Слив клиента по цене (химчистка)',
+        sub: '01:12 · Автосервис · Потерянный лид',
+        score: 1,
+        scoreClass: 'score-low',
+        lines: [
+          { who: 'Менеджер · 00:02', text: 'Алло, слушаю.', kind: 'bad', note: 'Нет приветствия и названия студии' },
+          { who: 'Клиент · 00:06', text: 'Здравствуйте, сколько стоит химчистка салона на Камри?', kind: '' },
+          { who: 'Менеджер · 00:14', text: 'Ну тысяч 10 примерно.', kind: 'bad', note: 'Не выявил состояние салона, назвал цену в лоб' },
+          { who: 'Клиент · 00:21', text: 'Понял, дороговато, я подумаю.', kind: '' },
+          { who: 'Менеджер · 00:25', text: 'Ок, звоните если что, пока.', kind: 'bad', note: 'Не отработал возражение и не предложил запись' }
+        ],
+        checks: [
+          ['Приветствие и представление', false],
+          ['Выявление потребности', false],
+          ['Понятное объяснение цены', true],
+          ['Отработка возражений', false],
+          ['Закрытие на запись / контакт', false]
+        ],
+        verdict: 'Клиент был горячий (сразу спросил цену под конкретное авто), но менеджер не назвал, что входит в 9 500 ₽, и отпустил его без попытки записать. Потенциальная потеря: 9 500 ₽.'
+      },
+      {
+        id: 'mid',
+        manager: 'Менеджер Марина',
+        title: 'Хорошая консультация, но без закрытия',
+        sub: '02:05 · Клиника · Нужен дожим',
+        score: 3,
+        scoreClass: 'score-mid',
+        lines: [
+          { who: 'Менеджер · 00:01', text: 'Добрый день, клиника ДентаПро, Марина. Чем могу помочь?', kind: 'good', note: 'Чёткое приветствие' },
+          { who: 'Клиент · 00:08', text: 'Подскажите цену на профгигиену AirFlow и есть ли окна на субботу?', kind: '' },
+          { who: 'Менеджер · 00:16', text: 'Профгигиена AirFlow стоит 5 500 ₽, занимает 50 минут, включает полировку. В субботу свободно 11:00 и 15:30.', kind: 'good', note: 'Чётко объяснила ценность и цену' },
+          { who: 'Клиент · 00:34', text: 'Отлично, я уточню у мужа и перезвоню.', kind: '' },
+          { who: 'Менеджер · 00:39', text: 'Хорошо, будем ждать вашего звонка!', kind: 'bad', note: 'Не взяла WhatsApp/Telegram для брони окна' }
+        ],
+        checks: [
+          ['Приветствие и представление', true],
+          ['Выявление потребности', true],
+          ['Понятное объяснение цены', true],
+          ['Отработка возражений', false],
+          ['Закрытие на запись / контакт', false]
+        ],
+        verdict: 'Отличная подача и знание прайса, но в конце нужно было предложить предварительно забронировать 15:30 и отправить напоминание в Telegram/WhatsApp.'
+      },
+      {
+        id: 'win',
+        manager: 'Менеджер Дмитрий',
+        title: 'Идеальное закрытие на комплекс +10%',
+        sub: '02:48 · Детейлинг · Сделка 28 800 ₽',
+        score: 5,
+        scoreClass: 'score-high',
+        lines: [
+          { who: 'Менеджер · 00:02', text: 'Здравствуйте, студия Гараж 24, Дмитрий. Какой у вас автомобиль?', kind: 'good', note: 'Приветствие + перехват инициативы' },
+          { who: 'Клиент · 00:10', text: 'BMW X5, хочу полировку, но думаю, нужна ли керамика.', kind: '' },
+          { who: 'Менеджер · 00:22', text: 'После полировки лак максимально гладкий - если сразу закрыть 2 слоями керамики, блеск и гидрофоб держатся год, а на комплекс действует скидка 10% (28 800 ₽ вместо 32 000 ₽).', kind: 'good', note: 'Апселл через выгоду и скидку' },
+          { who: 'Клиент · 00:48', text: 'Звучит логично, давайте комплекс. Когда можно загнать?', kind: '' },
+          { who: 'Менеджер · 00:55', text: 'Записываю вас на четверг к 10:00, сейчас продублирую адрес и бронь в Telegram.', kind: 'good', note: 'Чёткое закрытие и фиксация контакта' }
+        ],
+        checks: [
+          ['Приветствие и представление', true],
+          ['Выявление потребности', true],
+          ['Понятное объяснение цены', true],
+          ['Отработка возражений / допродажа', true],
+          ['Закрытие на запись / контакт', true]
+        ],
+        verdict: 'Эталонный звонок: менеджер перевёл запрос с полировки (14 000 ₽) на комплекс с керамикой (28 800 ₽) и сразу зафиксировал бронь.'
+      }
+    ];
+
+    function selectCall(id) {
+      var c = CALLS.find(function (x) { return x.id === id; }) || CALLS[0];
+
+      document.getElementById('tabs').innerHTML = CALLS.map(function (item) {
+        return '<button type="button" class="call-tab ' + (item.id === c.id ? 'active' : '') + '" onclick="selectCall(\'' + item.id + '\')">' +
+          '<div class="ct-top"><span>' + item.manager + '</span><span class="score-pill ' + item.scoreClass + '">' + item.score + ' / 5</span></div>' +
+          '<div class="ct-title">' + item.title + '</div>' +
+          '<div class="ct-sub">' + item.sub + '</div>' +
+          '</button>';
+      }).join('');
+
+      var bars = [];
+      for (var i = 0; i < 42; i++) {
+        var h = 14 + Math.abs(Math.sin(i * 0.55 + c.score)) * 32;
+        bars.push('<div class="wave-bar" style="height:' + Math.round(h) + 'px"></div>');
+      }
+      document.getElementById('wave').innerHTML = bars.join('');
+
+      document.getElementById('transcript').innerHTML = c.lines.map(function (l) {
+        var tag = l.note ? '<span class="' + (l.kind === 'good' ? 'tag-ok' : 'tag-err') + '">' + (l.kind === 'good' ? '✓ ' : '✕ ') + l.note + '</span>' : '';
+        return '<div class="line ' + l.kind + '"><div class="line-head"><span>' + l.who + '</span>' + tag + '</div><div>' + l.text + '</div></div>';
+      }).join('');
+
+      var big = document.getElementById('bigScore');
+      big.textContent = c.score + ' / 5';
+      big.style.color = c.score >= 4 ? 'var(--good)' : (c.score >= 3 ? 'var(--amber)' : 'var(--bad)');
+
+      document.getElementById('checklist').innerHTML = c.checks.map(function (ch) {
+        return '<div class="chk"><span>' + ch[0] + '</span><span class="chk-status" style="color:' + (ch[1] ? 'var(--good)' : 'var(--bad)') + '">' + (ch[1] ? '✓ 1 / 1' : '✕ 0 / 1') + '</span></div>';
+      }).join('');
+
+      document.getElementById('verdict').textContent = c.verdict;
+    }
+
+    selectCall('leak');
+  </script>
+</body>
+</html>

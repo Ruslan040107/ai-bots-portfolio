@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конструктор и симулятор Telegram-бота для бизнеса - Руслан Халматов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070709;
+      --surface: #111116;
+      --surface-2: #171720;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f5f5f7;
+      --muted: #9898a6;
+      --accent: #d8ff4a;
+      --accent-ink: #0a0b05;
+      --tg-bg: #0e1621;
+      --tg-bar: #17212b;
+      --tg-in: #182533;
+      --tg-out: #2b5278;
+      --live: #34d399;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+    }
+
+    .back { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .back:hover { color: var(--text); }
+
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(216, 255, 74, 0.1);
+      border: 1px solid rgba(216, 255, 74, 0.25);
+      color: var(--accent);
+    }
+
+    h1 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: clamp(22px, 3.3vw, 36px);
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .lead { color: var(--muted); font-size: 15px; max-width: 680px; margin-bottom: 28px; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 410px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+    }
+
+    .sec-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .niches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .niche-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-strong);
+      color: #d4d4df;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .niche-btn:hover { border-color: rgba(255, 255, 255, 0.35); color: var(--text); }
+    .niche-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--accent); }
+    .field textarea { resize: vertical; min-height: 82px; }
+
+    .admin-preview {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(52, 211, 153, 0.07);
+      border: 1px solid rgba(52, 211, 153, 0.24);
+      font-size: 13px;
+    }
+
+    .admin-preview strong {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--live);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .admin-preview pre {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #dcfce7;
+      white-space: pre-wrap;
+      line-height: 1.5;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px 20px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+    }
+
+    /* Realistic Telegram Phone Frame */
+    .phone {
+      border-radius: 32px;
+      border: 6px solid #22232c;
+      background: var(--tg-bg);
+      overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      height: 610px;
+    }
+
+    .tg-header {
+      background: var(--tg-bar);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .tg-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #d8ff4a, #60a5fa);
+      color: #0b0b0f;
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .tg-name { font-weight: 700; font-size: 14px; }
+    .tg-sub { font-size: 12px; color: #7fa3c2; }
+
+    .tg-messages {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .msg {
+      max-width: 86%;
+      padding: 9px 13px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      animation: pop 0.2s ease;
+    }
+
+    @keyframes pop {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--tg-in);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: var(--tg-out);
+      border-bottom-right-radius: 4px;
+    }
+
+    .tg-quick {
+      padding: 10px 12px;
+      background: #131c26;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .q-btn {
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #1d2b3a;
+      color: #e6f0fa;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .q-btn:hover { background: #26384c; }
+
+    .tg-input-row {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--tg-bar);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .tg-input-row input {
+      flex: 1;
+      background: transparent;
+      border: 0;
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .tg-send {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 0;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .phone { height: 540px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back" href="index.html">← Назад в портфолио Руслана</a>
+      <span class="badge">INTERACTIVE BOT SANDBOX</span>
+    </div>
+
+    <h1>Соберите и протестируйте своего ИИ-бота за 15 секунд</h1>
+    <p class="lead">
+      Выберите нишу, впишите название вашей компании и покликайте по чату справа -
+      именно так ваш будущий Telegram-бот будет отвечать клиентам 24/7 и пересылать вам заявки.
+    </p>
+
+    <div class="layout">
+      <div class="panel">
+        <span class="sec-label">1. Выберите нишу бизнеса</span>
+        <div class="niches" id="niches"></div>
+
+        <div class="field">
+          <label for="bizName">2. Название вашей компании</label>
+          <input id="bizName" type="text" value="Детейлинг «Гараж 24»" oninput="syncBot()">
+        </div>
+
+        <div class="field">
+          <label for="bizPrice">3. Услуги и цены (бот отвечает строго по этому тексту)</label>
+          <textarea id="bizPrice" oninput="syncBot()"></textarea>
+        </div>
+
+        <div class="admin-preview">
+          <strong>Уведомление владельцу в Telegram (CRM-лог)</strong>
+          <pre id="adminLog">Пока заявок нет. Нажмите «Оставить заявку» в симуляторе справа, чтобы увидеть, как прилетает лид.</pre>
+        </div>
+
+        <a class="cta-btn" id="orderCta" href="https://t.me/ruslaann" target="_blank">Хочу такого же бота под мой бизнес ↗</a>
+      </div>
+
+      <div class="phone">
+        <div class="tg-header">
+          <div class="tg-avatar" id="botAv">Г2</div>
+          <div>
+            <div class="tg-name" id="botTitle">Детейлинг «Гараж 24»</div>
+            <div class="tg-sub">ИИ-консультант · онлайн 24/7</div>
+          </div>
+        </div>
+
+        <div class="tg-messages" id="chat"></div>
+
+        <div class="tg-quick" id="quickBtns"></div>
+
+        <form class="tg-input-row" onsubmit="sendCustom(event)">
+          <input id="userInput" type="text" placeholder="Напишите любой вопрос боту...">
+          <button class="tg-send" type="submit">Отправить</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var PRESETS = [
+      {
+        id: 'detailing',
+        label: 'Автосервис / Детейлинг',
+        name: 'Детейлинг «Гараж 24»',
+        price: 'Химчистка салона: от 9 500 ₽ (1 день)\nПолировка кузова: от 14 000 ₽\nКерамика 2 слоя: от 18 000 ₽\nСкидка 10% на комплекс полировка + керамика.',
+        questions: ['Сколько стоит полировка?', 'Есть ли скидки?', 'Оставить заявку']
+      },
+      {
+        id: 'beauty',
+        label: 'Салон красоты',
+        name: 'Студия «Lumi Beauty»',
+        price: 'Маникюр с покрытием: 2 400 ₽ (1.5 ч)\nСтрижка и укладка: 3 200 ₽\nОкрашивание Airtouch: от 9 500 ₽\nПервое посещение: скидка 15%.',
+        questions: ['Сколько стоит маникюр?', 'Есть скидка новым клиентам?', 'Оставить заявку']
+      },
+      {
+        id: 'clinic',
+        label: 'Стоматология',
+        name: 'Клиника «ДентаПро»',
+        price: 'Первичная консультация + снимок: бесплатно\nПрофгигиена AirFlow: 5 500 ₽\nЛечение кариеса: от 6 200 ₽\nРаботаем ежедневно 09:00 - 21:00.',
+        questions: ['Сколько стоит чистка?', 'Какой график работы?', 'Оставить заявку']
+      },
+      {
+        id: 'wb',
+        label: 'Магазин WB / Ozon',
+        name: 'Бренд «NordGear»',
+        price: 'Оптовый заказ от 20 шт: скидка 25%\nДоставка по РФ: 2-4 дня СДЭК\nВозврат по браку: обмен за наш счёт за 24 часа.',
+        questions: ['Условия опта?', 'Как оформить возврат?', 'Оставить заявку']
+      }
+    ];
+
+    var current = PRESETS[0];
+    var leadCount = 0;
+
+    function renderNiches() {
+      var box = document.getElementById('niches');
+      box.innerHTML = PRESETS.map(function (p) {
+        return '<button type="button" class="niche-btn ' + (p.id === current.id ? 'active' : '') + '" onclick="pickNiche(\'' + p.id + '\')">' + p.label + '</button>';
+      }).join('');
+    }
+
+    function pickNiche(id) {
+      current = PRESETS.find(function (p) { return p.id === id; }) || PRESETS[0];
+      document.getElementById('bizName').value = current.name;
+      document.getElementById('bizPrice').value = current.price;
+      renderNiches();
+      syncBot(true);
+    }
+
+    function addMsg(text, who) {
+      var chat = document.getElementById('chat');
+      var div = document.createElement('div');
+      div.className = 'msg ' + who;
+      div.textContent = text;
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function syncBot(resetChat) {
+      var name = document.getElementById('bizName').value.trim() || 'Ваша компания';
+      document.getElementById('botTitle').textContent = name;
+      document.getElementById('botAv').textContent = name.slice(0, 2).toUpperCase();
+
+      var msg = encodeURIComponent('Привет! Попробовал симулятор бота (' + current.label + ' - ' + name + '). Хочу такого же Telegram-бота с ИИ под свой бизнес.');
+      document.getElementById('orderCta').href = 'https://t.me/ruslaann?text=' + msg;
+
+      var qBox = document.getElementById('quickBtns');
+      qBox.innerHTML = current.questions.map(function (q) {
+        return '<button type="button" class="q-btn" onclick="askBot(\'' + q.replace(/'/g, '') + '\')">' + q + '</button>';
+      }).join('');
+
+      if (resetChat) {
+        document.getElementById('chat').innerHTML = '';
+        addMsg('Привет! Я ИИ-консультант ' + name + '.\nПодскажу по ценам, срокам и запишу на удобное время.', 'bot');
+      }
+    }
+
+    function askBot(text) {
+      addMsg(text, 'user');
+      var low = text.toLowerCase();
+      var priceText = document.getElementById('bizPrice').value.trim();
+      var name = document.getElementById('bizName').value.trim() || 'Компания';
+
+      setTimeout(function () {
+        if (low.indexOf('заявк') !== -1 || low.indexOf('запис') !== -1) {
+          leadCount += 1;
+          addMsg('Отлично! Заявка #' + leadCount + ' оформлена и передана менеджеру ' + name + '. Свяжемся в течение 15 минут!', 'bot');
+          document.getElementById('adminLog').textContent =
+            'Новая заявка #' + leadCount + ' (' + name + ')\n' +
+            'Клиент: @demo_client\n' +
+            'Запрос: ' + text + '\n' +
+            'Статус: сохранено в SQLite + отправлено владельцу в Telegram';
+          return;
+        }
+
+        var lines = priceText.split('\n').filter(Boolean);
+        var match = lines.find(function (l) {
+          var words = low.split(/\s+/).filter(function (w) { return w.length > 3; });
+          return words.some(function (w) { return l.toLowerCase().indexOf(w.slice(0, 5)) !== -1; });
+        });
+
+        if (match) {
+          addMsg('По нашему актуальному прайсу:\n' + match + '\n\nЕсли подходит - нажмите «Оставить заявку», и менеджер закрепит за вами время.', 'bot');
+        } else {
+          addMsg('Вот актуальные условия ' + name + ':\n' + priceText + '\n\nНажмите «Оставить заявку», чтобы уточнить детали под вашу задачу.', 'bot');
+        }
+      }, 280);
+    }
+
+    function sendCustom(e) {
+      e.preventDefault();
+      var inp = document.getElementById('userInput');
+      var val = inp.value.trim();
+      if (!val) return;
+      inp.value = '';
+      askBot(val);
+    }
+
+    pickNiche('detailing');
+  </script>
+</body>
+</html>
