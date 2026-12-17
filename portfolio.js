@@ -1,20 +1,3 @@
-const menu = document.querySelector('nav');
-const toggle = document.querySelector('.toggle');
-function setMenu(open) {
-  menu.classList.toggle('open', open);
-  toggle.setAttribute('aria-expanded', open);
-}
-toggle.onclick = () => setMenu(!menu.classList.contains('open'));
-document.addEventListener('click', e => {
-  if (!toggle.contains(e.target)) setMenu(false);
-});
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && menu.classList.contains('open')) {
-    setMenu(false);
-    toggle.focus();
-  }
-});
-
 const rail = document.querySelector('.rail');
 const works = [...rail.children];
 document.querySelectorAll('.heading button').forEach((btn, i) => {
@@ -90,12 +73,13 @@ function updateCalc() {
   });
 
   var formatted = total.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  const english = document.documentElement.lang === 'en';
   var dayWord = days === 1 ? 'день' : (days <= 4 ? 'дня' : 'дней');
-  document.getElementById('est-price').textContent = 'от ' + formatted + ' ₽';
-  document.getElementById('est-time').textContent = 'Примерно ' + days + ' ' + dayWord + ' · чек самозанятого';
-  document.getElementById('est-summary').textContent = names.join(' + ') + '. Перед оплатой покажу тест на ваших данных.';
+  document.getElementById('est-price').textContent = (english ? 'from ' : 'от ') + formatted + ' ₽';
+  document.getElementById('est-time').textContent = english ? 'About ' + days + (days === 1 ? ' day' : ' days') + ' · receipt provided' : 'Примерно ' + days + ' ' + dayWord + ' · чек самозанятого';
+  document.getElementById('est-summary').textContent = names.join(' + ') + (english ? '. I’ll share a demo before payment.' : '. Перед оплатой покажу тест на ваших данных.');
 
-  var msg = encodeURIComponent('Привет! Интересует задача: ' + names.join(' + ') + ' (ориентир от ' + formatted + ' ₽).');
+  var msg = encodeURIComponent(english ? 'Hello! I am interested in ' + names.join(' + ') + ' (from ' + formatted + ' ₽).' : 'Привет! Интересует задача: ' + names.join(' + ') + ' (ориентир от ' + formatted + ' ₽).');
   document.getElementById('est-cta').href = 'https://t.me/ruslaann?text=' + msg;
 }
 

@@ -3,11 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Руслан Халматов — Telegram-боты с ИИ и карточки для WB и Ozon</title>
-  <meta name="description" content="Разрабатываю Telegram-ботов, автоматизирую работу с данными и оформляю карточки товаров. Примеры работ, интерактивные демо и расчёт стоимости.">
+  <title>Telegram-боты, автоматизация и дизайн — Руслан Халматов</title>
+  <meta name="description" content="Боты для бизнеса, автоматизация и дизайн карточек WB и Ozon. Проекты, демо и расчёт стоимости.">
   <link rel="stylesheet" href="fonts.css">
-  <link rel="stylesheet" href="portfolio.css?v=2">
-  <script defer src="portfolio.js?v=2"></script>
+  <link rel="stylesheet" href="portfolio.css?v=3">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="icon" href="mark.svg">
+  <script src="theme.js"></script>
+  <script defer src="studio.js"></script>
+  <script defer src="portfolio.js?v=3"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -17,10 +21,13 @@
 </svg>
 <header><div class="wrap bar">
   <a class="brand" href="#"><span>РХ</span>Руслан Халматов</a>
-  <nav id="menu"><a href="#gallery">Карточки</a><a href="#projects">Боты и проекты</a><a href="#calculator">Калькулятор</a></nav>
+  <nav id="menu"><a href="#projects">Проекты</a><a href="#gallery">Дизайн</a><a href="#about">Обо мне</a><a href="#calculator">Стоимость</a><a href="#brief">Контакты</a></nav>
+  <div class="tools">
+    <a class="lang" href="index-en.html" hreflang="en">EN</a>
+    <button class="theme" aria-label="Тёмная тема" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button>
   <a class="contact" href="https://t.me/ruslaann" target="_blank" rel="noopener"><svg><use href="#tg"/></svg>@ruslaann</a>
   <button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Меню"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></svg></button>
-</div></header>
+</div></div></header>
 <main>
 <div class="intro"><div class="wrap hero">
   <div class="copy">
@@ -28,7 +35,7 @@
     <h1>Telegram-боты<br>и карточки для<br><em>WB и Ozon</em></h1>
     <p>Создаю ботов с ИИ, автоматизирую приём заявок и оформляю карточки товаров для маркетплейсов.</p>
     <div class="actions">
-      <a class="btn" href="https://t.me/ruslaann" target="_blank" rel="noopener"><svg><use href="#tg"/></svg>Обсудить проект</a>
+      <a class="btn" href="#brief"><svg><use href="#tg"/></svg>Обсудить проект</a>
       <a class="btn outline" href="#calculator"><svg><use href="#calc"/></svg>Рассчитать цену</a>
     </div>
   </div>
@@ -51,6 +58,48 @@
     <div class="note"><i><svg><use href="#tg"/></svg></i><div><b>Новая заявка <span>сейчас</span></b>Полировка · завтра, 12:00</div></div>
   </div>
 </div></div>
+<section class="wrap" id="projects">
+  <h2>Избранные проекты</h2>
+  <div class="filters"><button aria-pressed="true">Все проекты</button><button aria-pressed="false">Telegram</button><button aria-pressed="false">Дизайн</button><button aria-pressed="false">Автоматизация</button></div>
+  <div class="grid">
+    <a class="project" data-group="1" href="selleros.html">
+      <div class="art selleros" aria-hidden="true"><article><b>SellerOS</b><small>Прибыль с товара</small><strong>+ 680 ₽</strong><aside><i style="height:22%"></i><i style="height:30%"></i><i style="height:44%"></i><i style="height:32%"></i><i style="height:55%"></i><i style="height:47%"></i><i style="height:63%"></i><i style="height:76%"></i><i style="height:58%"></i><i style="height:80%"></i><i style="height:73%"></i><i style="height:95%"></i></aside></article></div>
+      <small>Telegram Mini App</small>
+      <h3>SellerOS <svg><use href="#arrow"/></svg></h3>
+      <p>Кабинет продавца WB и Ozon в Telegram</p>
+    </a>
+    <a class="project" data-group="1" href="garage.html">
+      <div class="art garage" aria-hidden="true"><article><b>G &nbsp; Garage24</b><label>Сколько стоит полировка?</label><label>От 14 000 ₽. Записать вас?</label></article></div>
+      <small>Telegram + CRM</small>
+      <h3>Garage24 <svg><use href="#arrow"/></svg></h3>
+      <p>Консультант для студии детейлинга</p>
+    </a>
+    <a class="project" data-group="2" href="design.html">
+      <div class="art design" aria-hidden="true"><img src="img/wb_serum_vitc_2k.png" alt=""><img src="img/wb_mug_main.jpg" alt=""></div>
+      <small>WB / Ozon</small>
+      <h3>Карточки товаров <svg><use href="#arrow"/></svg></h3>
+      <p>От фотографии до инфографики для каталога</p>
+    </a>
+    <a class="project" data-group="3" href="pdf.html">
+      <div class="art pdf" aria-hidden="true"><article><b>PDF</b><hr><hr><hr><hr></article><article><b>XLSX</b><aside></aside></article></div>
+      <small>PDF → Excel</small>
+      <h3>Прайсы в Excel <svg><use href="#arrow"/></svg></h3>
+      <p>Перенос таблиц из PDF без ручного набора</p>
+    </a>
+    <a class="project" data-group="3" href="calls.html">
+      <div class="art calls" aria-hidden="true"><article><b>Запись разговора &nbsp; · &nbsp; 02:48</b><aside><i style="height:10%"></i><i style="height:40%"></i><i style="height:72%"></i><i style="height:19%"></i><i style="height:55%"></i><i style="height:93%"></i><i style="height:46%"></i><i style="height:88%"></i><i style="height:45%"></i><i style="height:91%"></i><i style="height:52%"></i><i style="height:15%"></i><i style="height:67%"></i><i style="height:34%"></i><i style="height:90%"></i><i style="height:61%"></i><i style="height:34%"></i><i style="height:96%"></i><i style="height:73%"></i><i style="height:52%"></i><i style="height:33%"></i><i style="height:16%"></i><i style="height:88%"></i><i style="height:75%"></i><i style="height:64%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:43%"></i><i style="height:40%"></i><i style="height:39%"></i><i style="height:40%"></i><i style="height:43%"></i><i style="height:48%"></i><i style="height:55%"></i><i style="height:64%"></i><i style="height:75%"></i><i style="height:88%"></i><i style="height:16%"></i><i style="height:33%"></i><i style="height:52%"></i><i style="height:73%"></i><i style="height:96%"></i><i style="height:34%"></i><i style="height:61%"></i><i style="height:90%"></i></aside><small>Оценка &nbsp; 5 / 5</small></article></div>
+      <small>Speech analytics</small>
+      <h3>Разбор звонков <svg><use href="#arrow"/></svg></h3>
+      <p>Контроль качества для отдела продаж</p>
+    </a>
+    <a class="project" data-group="1" href="reviews.html">
+      <div class="art reviews" aria-hidden="true"><article><b>★★★★★</b><p>Очки лёгкие, отлично сидят!</p><small>Ответ продавца</small><p>Спасибо, что поделились впечатлениями.</p></article></div>
+      <small>Telegram · E-commerce</small>
+      <h3>Карточки и отзывы <svg><use href="#arrow"/></svg></h3>
+      <p>Помощник менеджера маркетплейса</p>
+    </a>
+  </div>
+</section>
 <section class="wrap" id="gallery">
   <div class="heading"><h2>Карточки товаров</h2><div class="controls"><button aria-label="Предыдущая работа">←</button><button aria-label="Следующая работа">→</button></div></div>
   <div class="rail">
@@ -79,60 +128,15 @@
       <strong>Уход за кожей</strong><small>Инфографика</small>
     </button></div>
 </section>
-<section class="wrap" id="projects">
-  <h2>Боты и автоматизация</h2>
-  <div class="filters"><button aria-pressed="true">Все проекты</button><button aria-pressed="false">Telegram</button><button aria-pressed="false">Веб-демо</button><button aria-pressed="false">Скрипты и другое</button></div>
-  <div class="grid">
-    <a class="project" data-group="1" href="https://t.me/selleros_AI_bot" target="_blank" rel="noopener">
-      <small><svg><path d="M4 20V10m8 10V4m8 16v-7"/></svg>Telegram Mini App</small>
-      <h3>SellerOS</h3>
-      <p>Кабинет продавца WB и Ozon. Считает прибыль по каждому товару, готовит описания и обрабатывает отзывы из CSV.</p>
-      <div>от 8 000 ₽<span>Открыть <svg><use href="#arrow"/></svg></span></div>
-    </a>
-    <a class="project" data-group="1" href="https://t.me/garage24_ruslan_demo_bot" target="_blank" rel="noopener">
-      <small><svg><path d="M4 18V5h16v13H9l-5 4zM8 10h8m-8 4h5"/></svg>Telegram + CRM</small>
-      <h3>Консультант Garage24</h3>
-      <p>Отвечает по прайсу, собирает контакты и отправляет заявки администратору. Историю можно выгрузить в CSV.</p>
-      <div>от 2 500 ₽<span>Попробовать <svg><use href="#arrow"/></svg></span></div>
-    </a>
-    <a class="project" data-group="1" href="https://t.me/wbozon_ruslan_demo_bot" target="_blank" rel="noopener">
-      <small><svg><path d="M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/></svg>Telegram · WB и Ozon</small>
-      <h3>Карточки и отзывы</h3>
-      <p>Готовит заголовок, описание и пять тезисов для карточки. Помогает отвечать на отзывы покупателей.</p>
-      <div>от 2 000 ₽<span>Попробовать <svg><use href="#arrow"/></svg></span></div>
-    </a>
-    <a class="project" data-group="2" href="bot-builder.html" >
-      <small><svg><path d="M3 7h6m4 0h8M3 17h12m4 0h2M9 4h4v6H9zM15 14h4v6h-4z"/></svg>Веб-демо</small>
-      <h3>Конструктор бота</h3>
-      <p>Выберите нишу, введите название компании и проверьте, как бот отвечает клиенту и передаёт заявку в CRM.</p>
-      <div>Симулятор<span>Собрать бота <svg><use href="#arrow"/></svg></span></div>
-    </a>
-    <a class="project" data-group="2" href="call-qa-dashboard.html" >
-      <small><svg><path d="M2 12h4l3-9 5 18 3-9h5"/></svg>Веб-демо</small>
-      <h3>Анализ звонков</h3>
-      <p>Находит ошибки в разговоре, оценивает работу менеджера по чек-листу и готовит отчёт для руководителя.</p>
-      <div>от 5 000 ₽<span>Открыть <svg><use href="#arrow"/></svg></span></div>
-    </a>
-    <a class="project" data-group="2" href="wb-calculator.html" >
-      <small><svg><path d="M4 2h16v20H4zM8 7h8M8 12h1m6 0h1m-8 5h1m6 0h1"/></svg>Веб-демо</small>
-      <h3>Экономика WB и Ozon</h3>
-      <p>Показывает прибыль, маржинальность, ROI и точку безубыточности с учётом логистики и процента выкупа.</p>
-      <div>Калькулятор<span>Рассчитать <svg><use href="#arrow"/></svg></span></div>
-    </a>
-    <a class="project" data-group="3" href="https://t.me/ruslaann" target="_blank" rel="noopener">
-      <small><svg><path d="M4 3h16v18H4zM4 9h16M4 15h16M10 9v12"/></svg>Скрипты · Python</small>
-      <h3>Автоматизация данных</h3>
-      <p>Переношу прайсы из PDF и фото в Excel, считаю наценку и настраиваю поиск заказов на сайтах и в Telegram.</p>
-      <div>от 1 500 ₽<span>Обсудить <svg><use href="#arrow"/></svg></span></div>
-    </a>
-    <a class="project" data-group="3" href="https://github.com/Ruslan040107" target="_blank" rel="noopener">
-      <small><svg><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg>Личные проекты</small>
-      <h3>Python и Unity</h3>
-      <p>Среди моих проектов — система тестирования стратегий Crypto Quant и трёхмерная игра на C# с собственной логикой матчей.</p>
-      <div>GitHub<span>Профиль <svg><use href="#arrow"/></svg></span></div>
-    </a></div>
-</section>
-<section class="wrap" id="calculator">
+<section class="wrap about" id="about">
+  <div class="portrait"><img loading="lazy" src="img/ruslan.jpg" alt="Руслан Халматов"></div>
+  <div><b class="kicker">Обо мне</b><h2>Руслан Халматов</h2>
+    <p>Я разработчик и дизайнер. Помогаю небольшим командам принимать заявки в Telegram, работать с прайсами и оформлять товары для WB и Ozon.</p>
+    <p>Начинаю с конкретного примера — сообщения клиента, файла поставщика или фотографии товара. Показываю первый вариант, согласовываю детали в чате и передаю готовый проект с инструкцией.</p>
+    <div class="stack">Python · JavaScript · PostgreSQL · Telegram Bot API · Git</div>
+    <a class="backlink" href="https://github.com/Ruslan040107">GitHub ↗</a>
+  </div>
+</section><section class="wrap" id="calculator">
   <h2>Расчёт стоимости</h2>
   <div class="calc-box">
           <div class="calc-left">
@@ -168,14 +172,18 @@
           </div>
         </div>
       </section>
-<div class="wrap end">
-  <h2>Обсудим задачу?</h2>
-  <p>Напишите, что хотите получить. Предложу решение и уточню стоимость в чате.</p>
-  <a href="https://t.me/ruslaann" class="btn"><svg><use href="#tg"/></svg>Написать @ruslaann</a>
-</div>
-</main>
-<footer class="wrap"><b>Руслан Халматов</b><span>Москва · Удалённо · Самозанятый</span><a href="https://github.com/Ruslan040107">GitHub ↗</a><a href="#">Наверх ↑</a></footer>
-<dialog aria-label="Просмотр работ">
+<section class="wrap brief" id="brief">
+  <div><h2>Обсудим задачу?</h2>
+    <p>Опишите задачу своими словами. Я уточню детали, предложу решение и назову стоимость.</p>
+    <a class="backlink" href="https://t.me/ruslaann">@ruslaann ↗</a>
+  </div>
+  <form><label for="request">Что нужно сделать?</label>
+    <textarea id="request" required maxlength="700" rows="4" placeholder="Например, нужен бот для записи в автосервис…"></textarea>
+    <small>Откроется черновик в Telegram. Вы сами решите, когда его отправить.</small>
+    <button class="btn"><svg><use href="#tg"/></svg>Перейти в Telegram</button>
+  </form>
+</section></main>
+<footer class="wrap"><b>Руслан Халматов</b><span>Москва · Удалённо · Самозанятый</span><a href="https://t.me/ruslaann">Telegram ↗</a><a href="https://github.com/Ruslan040107">GitHub ↗</a><a href="#">Наверх ↑</a></footer><dialog aria-label="Просмотр работ">
   <button class="close" aria-label="Закрыть">×</button>
   <div class="media"></div>
   <div class="controls"><button aria-label="Назад">←</button><span aria-live="polite"></span><button aria-label="Вперёд">→</button></div>

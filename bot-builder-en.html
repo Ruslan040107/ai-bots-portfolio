@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Telegram bot simulator — Ruslan Khalmatov</title>
+  <link rel="stylesheet" href="fonts.css">
+  <style>
+    :root {
+      --bg: #17211f;
+      --surface: #202e2a;
+      --surface-2: #2a3935;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f5f5f7;
+      --muted: #becac6;
+      --accent: #acdcc6;
+      --accent-ink: #0a0b05;
+      --tg-bg: #0e1621;
+      --tg-bar: #17212b;
+      --tg-in: #182533;
+      --tg-out: #2b5278;
+      --live: #89d7ac;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+    }
+
+    .back { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .back:hover { color: var(--text); }
+
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(172, 220, 198, 0.1);
+      border: 1px solid rgba(172, 220, 198, 0.25);
+      color: var(--accent);
+    }
+
+    h1 {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(22px, 3.3vw, 36px);
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .lead { color: var(--muted); font-size: 15px; max-width: 680px; margin-bottom: 28px; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 410px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+    }
+
+    .sec-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .niches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .niche-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .niche-btn:hover { border-color: rgba(255, 255, 255, 0.35); color: var(--text); }
+    .niche-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--accent); }
+    .field textarea { resize: vertical; min-height: 82px; }
+
+    .admin-preview {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(52, 211, 153, 0.07);
+      border: 1px solid rgba(52, 211, 153, 0.24);
+      font-size: 13px;
+    }
+
+    .admin-preview strong {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--live);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .admin-preview pre {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text);
+      white-space: pre-wrap;
+      line-height: 1.5;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px 20px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+    }
+
+    /* Realistic Telegram Phone Frame */
+    .phone {
+      border-radius: 32px;
+      border: 6px solid #22232c;
+      background: var(--tg-bg);
+      overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      height: 610px;
+    }
+
+    .tg-header {
+      background: var(--tg-bar);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .tg-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #acdcc6, #60a5fa);
+      color: #0b0b0f;
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .tg-name { font-weight: 700; font-size: 14px; }
+    .tg-sub { font-size: 12px; color: #7fa3c2; }
+
+    .tg-messages {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .msg {
+      max-width: 86%;
+      padding: 9px 13px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      animation: pop 0.2s ease;
+    }
+
+    @keyframes pop {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--tg-in);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: var(--tg-out);
+      border-bottom-right-radius: 4px;
+    }
+
+    .tg-quick {
+      padding: 10px 12px;
+      background: #131c26;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .q-btn {
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #1d2b3a;
+      color: #e6f0fa;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .q-btn:hover { background: #26384c; }
+
+    .tg-input-row {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--tg-bar);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .tg-input-row input {
+      flex: 1;
+      background: transparent;
+      border: 0;
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .tg-send {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 0;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .phone { height: 540px; }
+    }
+  </style>
+  <link rel="stylesheet" href="demo.css">
+  <script src="theme.js"></script>
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back" href="index-en.html">← Back to portfolio</a>
+      <div class="switches"><a href="bot-builder.html">RU</a><button type="button" class="theme" aria-label="Dark theme">◐</button></div>
+    </div>
+
+    <h1>Try a booking bot</h1>
+    <p class="lead">
+      Choose a business, edit its price list and try the chat.
+      This local simulation uses keyword matching. No enquiries are sent.
+    </p>
+
+    <div class="layout">
+      <div class="panel">
+        <span class="sec-label">1. Business type</span>
+        <div class="niches" id="niches"></div>
+
+        <div class="field">
+          <label for="bizName">2. Business name</label>
+          <input id="bizName" maxlength="60" type="text" value="Garage 24 Detailing" oninput="syncBot()">
+        </div>
+
+        <div class="field">
+          <label for="bizPrice">3. Services and prices</label>
+          <textarea id="bizPrice" oninput="syncBot()"></textarea>
+        </div>
+
+        <div class="admin-preview">
+          <strong>Sample notification for the owner</strong>
+          <pre id="adminLog">Select “Request a booking” to preview a new enquiry.</pre>
+        </div>
+
+        <a class="cta-btn" id="orderCta" href="https://t.me/ruslaann" target="_blank">Discuss a custom bot ↗</a>
+      </div>
+
+      <div class="phone">
+        <div class="tg-header">
+          <div class="tg-avatar" id="botAv">G2</div>
+          <div>
+            <div class="tg-name" id="botTitle">Garage 24 Detailing</div>
+            <div class="tg-sub">Assistant · simulation</div>
+          </div>
+        </div>
+
+        <div class="tg-messages" id="chat"></div>
+
+        <div class="tg-quick" id="quickBtns"></div>
+
+        <form class="tg-input-row" onsubmit="sendCustom(event)">
+          <input id="userInput" maxlength="400" type="text" placeholder="Ask about a service…">
+          <button class="tg-send" type="submit">Send</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var PRESETS = [
+      {
+        id: 'detailing',
+        label: 'Car detailing',
+        name: 'Garage 24 Detailing',
+        price: 'Interior cleaning from ₽9,500 (one day)\nPolishing from ₽14,000\nTwo ceramic coats from ₽18,000\n10% discount on polishing with ceramic coating.',
+        questions: ['How much is polishing?', 'Any discounts?', 'Request a booking']
+      },
+      {
+        id: 'beauty',
+        label: 'Beauty salon',
+        name: 'Lumi Beauty',
+        price: 'Manicure with polish ₽2,400 (90 min)\nCut and styling ₽3,200\nAirtouch colour from ₽9,500\nFirst visit discount of 15%.',
+        questions: ['How much is a manicure?', 'Any new customer discounts?', 'Request a booking']
+      },
+      {
+        id: 'clinic',
+        label: 'Dental clinic',
+        name: 'DentaPro',
+        price: 'Initial consultation and X-ray included\nAirFlow cleaning ₽5,500\nCavity treatment from ₽6,200\nOpening hours 09:00 – 21:00 daily.',
+        questions: ['How much is cleaning?', 'What are your opening hours?', 'Request a booking']
+      },
+      {
+        id: 'wb',
+        label: 'WB / Ozon store',
+        name: 'NordGear',
+        price: 'Wholesale orders of 20+ items get 25% off\nDelivery in Russia takes 2–4 days via CDEK\nDefective product returns are covered by us.',
+        questions: ['Wholesale terms?', 'How do I return a product?', 'Request a booking']
+      }
+    ];
+
+    var current = PRESETS[0];
+    var leadCount = 0;
+    var revision = 0;
+    var initialLog = document.getElementById('adminLog').textContent;
+
+    function renderNiches() {
+      var box = document.getElementById('niches');
+      box.innerHTML = PRESETS.map(function (p) {
+        return '<button type="button" class="niche-btn ' + (p.id === current.id ? 'active' : '') + '" onclick="pickNiche(\'' + p.id + '\')">' + p.label + '</button>';
+      }).join('');
+    }
+
+    function pickNiche(id) {
+      current = PRESETS.find(function (p) { return p.id === id; }) || PRESETS[0];
+      document.getElementById('bizName').value = current.name;
+      document.getElementById('bizPrice').value = current.price;
+      renderNiches();
+      syncBot(true);
+    }
+
+    function addMsg(text, who) {
+      var chat = document.getElementById('chat');
+      var div = document.createElement('div');
+      div.className = 'msg ' + who;
+      div.textContent = text;
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function syncBot(resetChat) {
+      var name = document.getElementById('bizName').value.trim() || 'Your business';
+      document.getElementById('botTitle').textContent = name;
+      document.getElementById('botAv').textContent = name.slice(0, 2).toUpperCase();
+
+      var msg = encodeURIComponent('Hi! I tried the bot demo (' + current.label + ' - ' + name + '). I would like to discuss a similar bot.');
+      document.getElementById('orderCta').href = 'https://t.me/ruslaann?text=' + msg;
+
+      var qBox = document.getElementById('quickBtns');
+      qBox.innerHTML = current.questions.map(function (q) {
+        return '<button type="button" class="q-btn" onclick="askBot(\'' + q.replace(/'/g, '') + '\')">' + q + '</button>';
+      }).join('');
+
+      if (resetChat) {
+        revision++;
+        document.getElementById('adminLog').textContent = initialLog;
+        document.getElementById('chat').innerHTML = '';
+        addMsg('Hi! I am the assistant for ' + name + '.\nAsk me about services and prices.', 'bot');
+      }
+    }
+
+    function askBot(text) {
+      addMsg(text, 'user');
+      var low = text.toLowerCase();
+      var priceText = document.getElementById('bizPrice').value.trim();
+      var name = document.getElementById('bizName').value.trim() || 'Company';
+
+      var conversation = revision;
+      setTimeout(function () {
+        if (conversation !== revision) return;
+        if (low.indexOf('request') !== -1 || low.indexOf('book') !== -1) {
+          leadCount += 1;
+          addMsg('Demo enquiry #' + leadCount + ' created for ' + name + '. Nothing was sent.', 'bot');
+          document.getElementById('adminLog').textContent =
+            'New enquiry #' + leadCount + ' (' + name + ')\n' +
+            'Customer: @demo_client\n' +
+            'Request: ' + text + '\n' +
+            'Preview only. Nothing was sent.';
+          return;
+        }
+
+        var lines = priceText.split('\n').filter(Boolean);
+        var match = lines.find(function (l) {
+          var words = low.split(/\s+/).filter(function (w) { return w.length > 3; });
+          return words.some(function (w) { return l.toLowerCase().indexOf(w.slice(0, 5)) !== -1; });
+        });
+
+        if (match) {
+          addMsg('Current price list\n' + match + '\n\nSelect “Request a booking” to preview a new enquiry.', 'bot');
+        } else {
+          addMsg('Here are the current terms for ' + name + ':\n' + priceText + '\n\nSelect “Request a booking” to try the next step.', 'bot');
+        }
+      }, 280);
+    }
+
+    function sendCustom(e) {
+      e.preventDefault();
+      var inp = document.getElementById('userInput');
+      var val = inp.value.trim();
+      if (!val) return;
+      inp.value = '';
+      askBot(val);
+    }
+
+    pickNiche('detailing');
+  </script>
+</body>
+</html>

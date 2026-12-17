@@ -102,7 +102,7 @@
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border-strong);
-      color: #d4d4df;
+      color: var(--text);
       font-family: inherit;
       font-size: 13px;
       font-weight: 600;
@@ -154,7 +154,7 @@
     .admin-preview pre {
       font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
-      color: #dcfce7;
+      color: var(--text);
       white-space: pre-wrap;
       line-height: 1.5;
     }
@@ -304,18 +304,21 @@
       .phone { height: 540px; }
     }
   </style>
+  <link rel="stylesheet" href="demo.css">
+  <script src="theme.js"></script>
+  <script defer src="demo.js"></script>
 </head>
 <body>
   <div class="wrap">
     <div class="topbar">
       <a class="back" href="index.html">← Назад в портфолио Руслана</a>
-      <span class="badge">INTERACTIVE BOT SANDBOX</span>
+      <div class="switches"><a href="bot-builder-en.html">EN</a><button type="button" class="theme" aria-label="Тёмная тема">◐</button></div>
     </div>
 
-    <h1>Соберите и протестируйте своего ИИ-бота за 15 секунд</h1>
+    <h1>Попробуйте бота для записи клиентов</h1>
     <p class="lead">
-      Выберите нишу, впишите название вашей компании и покликайте по чату справа -
-      именно так ваш будущий Telegram-бот будет отвечать клиентам 24/7 и пересылать вам заявки.
+      Выберите сферу, измените прайс и задайте вопрос в чате.
+      Симулятор ищет ключевые слова в прайсе. Заявки остаются в браузере.
     </p>
 
     <div class="layout">
@@ -325,7 +328,7 @@
 
         <div class="field">
           <label for="bizName">2. Название вашей компании</label>
-          <input id="bizName" type="text" value="Детейлинг «Гараж 24»" oninput="syncBot()">
+          <input id="bizName" maxlength="60" type="text" value="Детейлинг «Гараж 24»" oninput="syncBot()">
         </div>
 
         <div class="field">
@@ -334,11 +337,11 @@
         </div>
 
         <div class="admin-preview">
-          <strong>Уведомление владельцу в Telegram (CRM-лог)</strong>
-          <pre id="adminLog">Пока заявок нет. Нажмите «Оставить заявку» в симуляторе справа, чтобы увидеть, как прилетает лид.</pre>
+          <strong>Пример уведомления для владельца</strong>
+          <pre id="adminLog">Нажмите «Оставить заявку», чтобы увидеть пример уведомления.</pre>
         </div>
 
-        <a class="cta-btn" id="orderCta" href="https://t.me/ruslaann" target="_blank">Хочу такого же бота под мой бизнес ↗</a>
+        <a class="cta-btn" id="orderCta" href="https://t.me/ruslaann" target="_blank">Обсудить разработку бота ↗</a>
       </div>
 
       <div class="phone">
@@ -346,7 +349,7 @@
           <div class="tg-avatar" id="botAv">Г2</div>
           <div>
             <div class="tg-name" id="botTitle">Детейлинг «Гараж 24»</div>
-            <div class="tg-sub">ИИ-консультант · онлайн 24/7</div>
+            <div class="tg-sub">Консультант · демо</div>
           </div>
         </div>
 
@@ -355,7 +358,7 @@
         <div class="tg-quick" id="quickBtns"></div>
 
         <form class="tg-input-row" onsubmit="sendCustom(event)">
-          <input id="userInput" type="text" placeholder="Напишите любой вопрос боту...">
+          <input id="userInput" maxlength="400" type="text" placeholder="Спросите об услуге…">
           <button class="tg-send" type="submit">Отправить</button>
         </form>
       </div>
@@ -396,6 +399,8 @@
 
     var current = PRESETS[0];
     var leadCount = 0;
+    var revision = 0;
+    var initialLog = document.getElementById('adminLog').textContent;
 
     function renderNiches() {
       var box = document.getElementById('niches');
@@ -435,6 +440,8 @@
       }).join('');
 
       if (resetChat) {
+        revision++;
+        document.getElementById('adminLog').textContent = initialLog;
         document.getElementById('chat').innerHTML = '';
         addMsg('Привет! Я ИИ-консультант ' + name + '.\nПодскажу по ценам, срокам и запишу на удобное время.', 'bot');
       }
@@ -446,15 +453,17 @@
       var priceText = document.getElementById('bizPrice').value.trim();
       var name = document.getElementById('bizName').value.trim() || 'Компания';
 
+      var conversation = revision;
       setTimeout(function () {
+        if (conversation !== revision) return;
         if (low.indexOf('заявк') !== -1 || low.indexOf('запис') !== -1) {
           leadCount += 1;
-          addMsg('Отлично! Заявка #' + leadCount + ' оформлена и передана менеджеру ' + name + '. Свяжемся в течение 15 минут!', 'bot');
+          addMsg('Тестовая заявка №' + leadCount + ' создана для ' + name + '. Данные никуда не отправлены.', 'bot');
           document.getElementById('adminLog').textContent =
             'Новая заявка #' + leadCount + ' (' + name + ')\n' +
             'Клиент: @demo_client\n' +
             'Запрос: ' + text + '\n' +
-            'Статус: сохранено в SQLite + отправлено владельцу в Telegram';
+            'Демонстрация без отправки данных';
           return;
         }
 

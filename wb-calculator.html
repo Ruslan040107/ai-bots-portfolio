@@ -94,7 +94,7 @@
       border-radius: 10px;
       border: 1px solid var(--border-strong);
       background: var(--surface);
-      color: #d4d4df;
+      color: var(--text);
       font-family: inherit;
       font-size: 13px;
       font-weight: 600;
@@ -241,7 +241,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      color: #d4d4df;
+      color: var(--text);
     }
 
     .dot {
@@ -294,12 +294,15 @@
       .kpi-row { grid-template-columns: 1fr 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="demo.css">
+  <script src="theme.js"></script>
+  <script defer src="demo.js"></script>
 </head>
 <body>
   <div class="wrap">
     <div class="topbar">
       <a class="back-link" href="index.html">← Назад в портфолио Руслана</a>
-      <span class="badge">LIVE WEB APP / MINI APP DEMO</span>
+      <div class="switches"><a href="wb-calculator-en.html">EN</a><button type="button" class="theme" aria-label="Тёмная тема">◐</button></div>
     </div>
 
     <h1>Калькулятор юнит-экономики WB и Ozon</h1>

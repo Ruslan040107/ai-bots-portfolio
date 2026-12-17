@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales call review — Ruslan Khalmatov</title>
+  <link rel="stylesheet" href="fonts.css">
+  <style>
+    :root {
+      --bg: #17211f;
+      --surface: #202e2a;
+      --surface-2: #2a3935;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f5f5f7;
+      --muted: #becac6;
+      --accent: #acdcc6;
+      --accent-ink: #0a0b05;
+      --good: #89d7ac;
+      --bad: #fb7185;
+      --amber: #fbbf24;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+    }
+
+    .back { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .back:hover { color: var(--text); }
+
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(155, 123, 255, 0.14);
+      border: 1px solid rgba(155, 123, 255, 0.32);
+      color: #c4b5fd;
+    }
+
+    h1 {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(22px, 3.3vw, 36px);
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .lead { color: var(--muted); font-size: 15px; max-width: 700px; margin-bottom: 24px; }
+
+    .call-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .call-tab {
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .call-tab:hover { border-color: rgba(255, 255, 255, 0.25); }
+    .call-tab.active {
+      border-color: var(--accent);
+      background: rgba(172, 220, 198, 0.06);
+    }
+
+    .ct-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+    }
+
+    .score-pill {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .score-low { background: rgba(251, 113, 133, 0.16); color: var(--bad); }
+    .score-mid { background: rgba(251, 191, 36, 0.16); color: var(--amber); }
+    .score-high { background: rgba(52, 211, 153, 0.16); color: var(--good); }
+
+    .ct-title { font-weight: 700; font-size: 15px; margin-bottom: 2px; }
+    .ct-sub { font-size: 12px; color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+    }
+
+    .wave-box {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 54px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .wave-bar {
+      flex: 1;
+      border-radius: 4px;
+      background: rgba(172, 220, 198, 0.45);
+      transition: height 0.35s ease;
+    }
+
+    .transcript {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .line {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .line.good {
+      background: rgba(52, 211, 153, 0.08);
+      border-color: rgba(52, 211, 153, 0.28);
+    }
+
+    .line.bad {
+      background: rgba(251, 113, 133, 0.08);
+      border-color: rgba(251, 113, 133, 0.3);
+    }
+
+    .line-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .tag-ok { color: var(--good); }
+    .tag-err { color: var(--bad); }
+
+    .score-big {
+      font-family: 'Manrope', sans-serif;
+      font-size: 40px;
+      line-height: 1;
+      margin: 6px 0 18px;
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .chk {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .chk-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .advice-box {
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(172, 220, 198, 0.07);
+      border: 1px solid rgba(172, 220, 198, 0.25);
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .advice-box strong {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    @media (max-width: 860px) {
+      .call-tabs { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="stylesheet" href="demo.css">
+  <script src="theme.js"></script>
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back" href="index-en.html">← Back to portfolio</a>
+      <div class="switches"><a href="call-qa-dashboard.html">RU</a><button type="button" class="theme" aria-label="Dark theme">◐</button></div>
+    </div>
+
+    <h1>Sales call quality review</h1>
+    <p class="lead">
+      Choose a sample call to inspect the transcript,
+      review the five criteria and see an example report.
+    </p>
+
+    <div class="call-tabs" id="tabs"></div>
+
+    <div class="grid">
+      <div class="panel">
+        <div class="wave-box" id="wave"></div>
+        <div class="transcript" id="transcript"></div>
+      </div>
+
+      <div class="panel" style="background: var(--surface-2);">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); text-transform: uppercase;">Overall score</div>
+        <div class="score-big" id="bigScore">1 / 5</div>
+
+        <div class="checklist" id="checklist"></div>
+
+        <div class="advice-box">
+          <strong>Sample report for the owner</strong>
+          <div id="verdict"></div>
+        </div>
+
+        <a class="btn" href="https://t.me/ruslaann?text=Hello%21%20I%20am%20interested%20in%20a%20sales%20call%20review%20dashboard." target="_blank">Discuss implementation from ₽5,000 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var CALLS = [
+      {
+        id: 'leak',
+        manager: 'Alex · Sales',
+        title: 'A missed booking over price',
+        sub: '01:12 · Car care · Lost enquiry',
+        score: 1,
+        scoreClass: 'score-low',
+        lines: [
+          { who: 'Agent · 00:02', text: 'Hello?', kind: 'bad', note: 'No introduction or business name' },
+          { who: 'Customer · 00:06', text: 'Hi, how much is interior cleaning for a Camry?', kind: '' },
+          { who: 'Agent · 00:14', text: 'Around ten thousand.', kind: 'bad', note: 'No questions about the condition of the car' },
+          { who: 'Customer · 00:21', text: 'A bit pricey. I will think about it.', kind: '' },
+          { who: 'Agent · 00:25', text: 'OK, call us back. Bye.', kind: 'bad', note: 'No follow-up or booking offer' }
+        ],
+        checks: [
+          ['Greeting and introduction', false],
+          ['Understanding the request', false],
+          ['Explaining the price', true],
+          ['Handling objections', false],
+          ['Booking or follow-up', false]
+        ],
+        verdict: 'The customer asked about a specific car. Explain what the price includes and offer a time slot before ending the call.'
+      },
+      {
+        id: 'mid',
+        manager: 'Marina · Reception',
+        title: 'Helpful advice without a booking',
+        sub: '02:05 · Clinic · Follow-up needed',
+        score: 3,
+        scoreClass: 'score-mid',
+        lines: [
+          { who: 'Agent · 00:01', text: 'Hello, this is Marina at DentaPro. How can I help?', kind: 'good', note: 'Clear introduction' },
+          { who: 'Customer · 00:08', text: 'How much is AirFlow cleaning? Do you have time on Saturday?', kind: '' },
+          { who: 'Agent · 00:16', text: 'It is ₽5,500 for 50 minutes including polishing. We have 11:00 and 15:30 on Saturday.', kind: 'good', note: 'Clear pricing and scope' },
+          { who: 'Customer · 00:34', text: 'Great, I will check with my husband and call back.', kind: '' },
+          { who: 'Agent · 00:39', text: 'Sure, we look forward to hearing from you!', kind: 'bad', note: 'No offer to hold a slot' }
+        ],
+        checks: [
+          ['Greeting and introduction', true],
+          ['Understanding the request', true],
+          ['Explaining the price', true],
+          ['Handling objections', false],
+          ['Booking or follow-up', false]
+        ],
+        verdict: 'Marina explained the service clearly. She could offer to reserve 15:30 and send a reminder with permission.'
+      },
+      {
+        id: 'win',
+        manager: 'Dmitry · Sales',
+        title: 'A confirmed package booking',
+        sub: '02:48 · Car care · ₽28,800 booking',
+        score: 5,
+        scoreClass: 'score-high',
+        lines: [
+          { who: 'Agent · 00:02', text: 'Hello, this is Dmitry from Garage 24. What car do you have?', kind: 'good', note: 'Greeting and relevant question' },
+          { who: 'Customer · 00:10', text: 'BMW X5. I want a polish and I am considering a ceramic coat.', kind: '' },
+          { who: 'Agent · 00:22', text: 'We can apply two coats after polishing. The package comes with a 10% discount, so you pay ₽28,800 instead of ₽32,000.', kind: 'good', note: 'Explains the package and discount' },
+          { who: 'Customer · 00:48', text: 'Sounds good. When can I bring it in?', kind: '' },
+          { who: 'Agent · 00:55', text: 'I have you down for Thursday at 10. I will send the address and confirmation in Telegram.', kind: 'good', note: 'Confirmed the booking and next step' }
+        ],
+        checks: [
+          ['Greeting and introduction', true],
+          ['Understanding the request', true],
+          ['Explaining the price', true],
+          ['Handling objections and additional services', true],
+          ['Booking or follow-up', true]
+        ],
+        verdict: 'Dmitry explained the combined service and agreed a specific time with the customer.'
+      }
+    ];
+
+    function selectCall(id) {
+      var c = CALLS.find(function (x) { return x.id === id; }) || CALLS[0];
+
+      document.getElementById('tabs').innerHTML = CALLS.map(function (item) {
+        return '<button type="button" class="call-tab ' + (item.id === c.id ? 'active' : '') + '" onclick="selectCall(\'' + item.id + '\')">' +
+          '<div class="ct-top"><span>' + item.manager + '</span><span class="score-pill ' + item.scoreClass + '">' + item.score + ' / 5</span></div>' +
+          '<div class="ct-title">' + item.title + '</div>' +
+          '<div class="ct-sub">' + item.sub + '</div>' +
+          '</button>';
+      }).join('');
+
+      var bars = [];
+      for (var i = 0; i < 42; i++) {
+        var h = 14 + Math.abs(Math.sin(i * 0.55 + c.score)) * 32;
+        bars.push('<div class="wave-bar" style="height:' + Math.round(h) + 'px"></div>');
+      }
+      document.getElementById('wave').innerHTML = bars.join('');
+
+      document.getElementById('transcript').innerHTML = c.lines.map(function (l) {
+        var tag = l.note ? '<span class="' + (l.kind === 'good' ? 'tag-ok' : 'tag-err') + '">' + (l.kind === 'good' ? '✓ ' : '✕ ') + l.note + '</span>' : '';
+        return '<div class="line ' + l.kind + '"><div class="line-head"><span>' + l.who + '</span>' + tag + '</div><div>' + l.text + '</div></div>';
+      }).join('');
+
+      var big = document.getElementById('bigScore');
+      big.textContent = c.score + ' / 5';
+      big.style.color = c.score >= 4 ? 'var(--good)' : (c.score >= 3 ? 'var(--amber)' : 'var(--bad)');
+
+      document.getElementById('checklist').innerHTML = c.checks.map(function (ch) {
+        return '<div class="chk"><span>' + ch[0] + '</span><span class="chk-status" style="color:' + (ch[1] ? 'var(--good)' : 'var(--bad)') + '">' + (ch[1] ? '✓ 1 / 1' : '✕ 0 / 1') + '</span></div>';
+      }).join('');
+
+      document.getElementById('verdict').textContent = c.verdict;
+    }
+
+    selectCall('leak');
+  </script>
+</body>
+</html>

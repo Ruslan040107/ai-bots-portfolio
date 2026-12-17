@@ -251,18 +251,21 @@
       .grid { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="demo.css">
+  <script src="theme.js"></script>
+  <script defer src="demo.js"></script>
 </head>
 <body>
   <div class="wrap">
     <div class="topbar">
       <a class="back" href="index.html">← Назад в портфолио Руслана</a>
-      <span class="badge">AI CALL QA DASHBOARD DEMO</span>
+      <div class="switches"><a href="call-qa-dashboard-en.html">EN</a><button type="button" class="theme" aria-label="Тёмная тема">◐</button></div>
     </div>
 
-    <h1>ИИ-контроль качества звонков менеджеров</h1>
+    <h1>Разбор звонков отдела продаж</h1>
     <p class="lead">
-      Нажмите на любой звонок ниже - нейросеть автоматически расшифровывает аудио, подсвечивает ошибки,
-      оценивает менеджера по чек-листу и присылает краткий отчёт владельцу в Telegram. Без ежемесячных подписок.
+      Выберите один из трёх примеров. Сравните реплики менеджеров,
+      оценки по пяти критериям и рекомендации для руководителя.
     </p>
 
     <div class="call-tabs" id="tabs"></div>
@@ -274,13 +277,13 @@
       </div>
 
       <div class="panel" style="background: var(--surface-2);">
-        <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); text-transform: uppercase;">Итоговая оценка ИИ</div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); text-transform: uppercase;">Оценка по чек-листу</div>
         <div class="score-big" id="bigScore">1 / 5</div>
 
         <div class="checklist" id="checklist"></div>
 
         <div class="advice-box">
-          <strong>Вердикт для владельца (уходит в Telegram)</strong>
+          <strong>Пример отчёта для руководителя</strong>
           <div id="verdict"></div>
         </div>
 
@@ -294,7 +297,7 @@
       {
         id: 'leak',
         manager: 'Менеджер Алексей',
-        title: 'Слив клиента по цене (химчистка)',
+        title: 'Отказ после обсуждения цены',
         sub: '01:12 · Автосервис · Потерянный лид',
         score: 1,
         scoreClass: 'score-low',
@@ -318,7 +321,7 @@
         id: 'mid',
         manager: 'Менеджер Марина',
         title: 'Хорошая консультация, но без закрытия',
-        sub: '02:05 · Клиника · Нужен дожим',
+        sub: '02:05 · Клиника · Без записи',
         score: 3,
         scoreClass: 'score-mid',
         lines: [
@@ -340,7 +343,7 @@
       {
         id: 'win',
         manager: 'Менеджер Дмитрий',
-        title: 'Идеальное закрытие на комплекс +10%',
+        title: 'Запись на комплекс услуг',
         sub: '02:48 · Детейлинг · Сделка 28 800 ₽',
         score: 5,
         scoreClass: 'score-high',

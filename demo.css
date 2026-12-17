@@ -1,0 +1,16 @@
+:root:not([data-theme=dark]) {
+  --bg:#f6f5f0;--surface:#fffefa;--surface-2:#f5f6f2;--text:#1d2723;--muted:#525f57;
+  --border:#dce1d8;--border-strong:#bec8bf;--accent:#245a47;--accent-ink:#fff;
+  --good:#25734c;--bad:#ad3445;--amber:#885704;--live:#306949;
+}
+.switches {display:flex;align-items:center;gap:15px}
+.switches a,.theme {color:var(--text);font:700 14px Manrope,sans-serif;text-decoration:none}
+.theme {background:none;border:1px solid var(--border-strong);width:38px;height:38px;border-radius:50%;font-size:21px;cursor:pointer}
+.topbar {flex-wrap:wrap;gap:12px}
+.tg-header,.tg-messages,.tg-input-row input {color:#f4f6fa}
+.tg-input-row input {min-width:0}
+.tg-name,.msg,.line,.admin-log {overflow-wrap:anywhere}
+:root:not([data-theme=dark]) .phone {box-shadow:0 24px 52px #20372a24}
+:root:not([data-theme=dark]) .field select option {background:#fff;color:#1d2723}
+h1 {letter-spacing:-.045em;line-height:1.15}
+@media(max-width:500px){.topbar a{font-size:13px}.topbar{gap:8px}.switches{gap:8px}}
