@@ -19,7 +19,7 @@ function show(index) {
   const preview = item.querySelector('img');
   const asset = item.dataset.video ? document.createElement('video') : new Image();
   if (item.dataset.video) {
-    asset.controls = asset.playsInline = asset.autoplay = true;
+    asset.controls = asset.playsInline = asset.autoplay = asset.loop = true;
     asset.poster = preview.src;
   } else {
     asset.alt = preview.alt;

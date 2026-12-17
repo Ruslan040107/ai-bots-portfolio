@@ -87,7 +87,7 @@ body:has(dialog[open]) {overflow:hidden}
 dialog .controls {justify-content:center;gap:22px;margin-top:12px}
 dialog button:hover {color:var(--ink);background:white}
 .close {display:block;margin:0 0 10px auto}
-.media img,.media video {display:block;max-height:calc(96dvh - 120px);max-width:92vw;border-radius:14px}
+.media img,.media video {display:block;max-height:calc(92dvh - 140px);max-width:92vw;border-radius:14px}
 .filters,.pill-grid {display:flex;flex-wrap:wrap;gap:10px;margin:26px 0}
 .filters button,.opt-pill {border-radius:30px;font-size:14px;font-weight:650;border:1px solid var(--line);padding:10px 17px}
 .filters [aria-pressed=true],.opt-pill.active,.filters [aria-pressed=true]:hover,.opt-pill.active:hover {background:var(--green);color:white;border-color:var(--green)}
