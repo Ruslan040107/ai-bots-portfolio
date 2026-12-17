@@ -20,10 +20,10 @@ const works = [...rail.children];
 document.querySelectorAll('.heading button').forEach((btn, i) => {
   btn.onclick = () => {
     const end = rail.scrollWidth - rail.clientWidth;
-    const step = works[1].offsetLeft - works[0].offsetLeft;
-    if (i && rail.scrollLeft >= end - 2) rail.scrollLeft = 0;
-    else if (!i && rail.scrollLeft < 2) rail.scrollLeft = end;
-    else rail.scrollBy({left: i ? step : -step});
+    const positions = works.map(work => Math.min(work.offsetLeft, end));
+    const next = positions.find(x => x > rail.scrollLeft + 2);
+    const prev = positions.reverse().find(x => x < rail.scrollLeft - 2);
+    rail.scrollTo({left: i ? (next ?? 0) : (prev ?? end)});
   };
 });
 
@@ -93,7 +93,7 @@ function updateCalc() {
   var dayWord = days === 1 ? 'день' : (days <= 4 ? 'дня' : 'дней');
   document.getElementById('est-price').textContent = 'от ' + formatted + ' ₽';
   document.getElementById('est-time').textContent = 'Примерно ' + days + ' ' + dayWord + ' · чек самозанятого';
-  document.getElementById('est-summary').textContent = '' + names.join(' + ') + '. Перед оплатой покажу тест на ваших данных.';
+  document.getElementById('est-summary').textContent = names.join(' + ') + '. Перед оплатой покажу тест на ваших данных.';
 
   var msg = encodeURIComponent('Привет! Интересует задача: ' + names.join(' + ') + ' (ориентир от ' + formatted + ' ₽).');
   document.getElementById('est-cta').href = 'https://t.me/ruslaann?text=' + msg;
