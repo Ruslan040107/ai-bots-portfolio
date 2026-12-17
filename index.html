@@ -1,1180 +1,140 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Руслан Халматов - Telegram-боты, ИИ-автоматизация и карточки WB/Ozon</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #070709;
-      --surface: #101014;
-      --surface-2: #16161c;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --text: #f5f5f7;
-      --muted: #9898a6;
-      --accent: #d8ff4a;
-      --accent-ink: #0a0b05;
-      --violet: #9b7bff;
-      --live: #34d399;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Subtle tactile grain overlay */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 90;
-      opacity: 0.032;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
-    /* Ambient top glow */
-    .ambient {
-      position: fixed;
-      top: -220px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 980px;
-      height: 540px;
-      background:
-        radial-gradient(ellipse at 35% 40%, rgba(155, 123, 255, 0.18), transparent 60%),
-        radial-gradient(ellipse at 70% 45%, rgba(216, 255, 74, 0.09), transparent 55%);
-      filter: blur(48px);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .container {
-      position: relative;
-      z-index: 2;
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Floating glass pill navbar */
-    .nav-wrap {
-      position: sticky;
-      top: 16px;
-      z-index: 50;
-      display: flex;
-      justify-content: center;
-      padding: 0 16px;
-      margin-top: 16px;
-    }
-
-    .navbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 28px;
-      width: 100%;
-      max-width: 920px;
-      padding: 10px 12px 10px 22px;
-      border-radius: 999px;
-      background: rgba(16, 16, 20, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: -0.01em;
-    }
-
-    .brand-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 14px var(--accent);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: inherit;
-      transition: color 0.15s ease;
-    }
-
-    .nav-links a:hover { color: var(--text); }
-
-    .nav-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 9px 18px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-weight: 700;
-      font-size: 13px;
-      text-decoration: none;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .nav-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 0 24px rgba(216, 255, 74, 0.35);
-    }
-
-    /* Hero */
-    .hero {
-      padding: 68px 0 56px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 44px;
-      align-items: center;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(52, 211, 153, 0.08);
-      border: 1px solid rgba(52, 211, 153, 0.24);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: #86efac;
-      margin-bottom: 24px;
-    }
-
-    .pulse {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--live);
-      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
-      70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
-    }
-
-    h1 {
-      font-family: 'Unbounded', sans-serif;
-      font-size: clamp(30px, 4.1vw, 50px);
-      line-height: 1.09;
-      letter-spacing: -0.03em;
-      font-weight: 700;
-      margin-bottom: 22px;
-    }
-
-    h1 .hl {
-      color: var(--accent);
-    }
-
-    .hero-sub {
-      font-size: 17px;
-      color: var(--muted);
-      max-width: 520px;
-      margin-bottom: 32px;
-    }
-
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 36px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 14px 24px;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: 700;
-      text-decoration: none;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .btn-acid {
-      background: var(--accent);
-      color: var(--accent-ink);
-    }
-
-    .btn-acid:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 30px rgba(216, 255, 74, 0.24);
-    }
-
-    .btn-glass {
-      background: rgba(255, 255, 255, 0.04);
-      border-color: var(--border-strong);
-      color: var(--text);
-    }
-
-    .btn-glass:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.3);
-      transform: translateY(-2px);
-    }
-
-    .hero-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      max-width: 500px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-    }
-
-    .metric strong {
-      display: block;
-      font-family: 'Unbounded', sans-serif;
-      font-size: 20px;
-      color: var(--text);
-      margin-bottom: 3px;
-    }
-
-    .metric span {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* Interactive Hero Stage */
-    .hero-stage {
-      position: relative;
-      height: 460px;
-      border-radius: 26px;
-      background:
-        radial-gradient(circle at 80% 18%, rgba(216, 255, 74, 0.13), transparent 42%),
-        radial-gradient(circle at 20% 85%, rgba(155, 123, 255, 0.22), transparent 50%),
-        linear-gradient(155deg, #13131a, #0b0b0f);
-      border: 1px solid var(--border-strong);
-      overflow: hidden;
-      padding: 20px;
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
-    }
-
-    .stage-grid-bg {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
-      background-size: 32px 32px;
-      mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
-    }
-
-    .stage-card-img {
-      position: absolute;
-      right: 18px;
-      top: 22px;
-      width: 240px;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-      transform: rotate(3deg);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-      cursor: zoom-in;
-      z-index: 2;
-    }
-
-    .hero-stage:hover .stage-card-img {
-      transform: rotate(0deg) translateY(-4px);
-    }
-
-    .bot-sim {
-      position: absolute;
-      left: 18px;
-      bottom: 18px;
-      width: 265px;
-      background: rgba(15, 15, 20, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(16px);
-      border-radius: 18px;
-      padding: 14px;
-      z-index: 3;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-    }
-
-    .bot-sim-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 10px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .bot-sim-head small {
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--live);
-      font-size: 10px;
-    }
-
-    .bubble {
-      font-size: 12px;
-      padding: 8px 11px;
-      border-radius: 11px;
-      margin-bottom: 7px;
-      line-height: 1.4;
-    }
-
-    .bubble.user {
-      background: rgba(255, 255, 255, 0.08);
-      color: #e4e4ec;
-      margin-left: 24px;
-    }
-
-    .bubble.bot {
-      background: rgba(155, 123, 255, 0.16);
-      border: 1px solid rgba(155, 123, 255, 0.28);
-      color: #f4f2ff;
-      margin-right: 12px;
-    }
-
-    .bubble.lead {
-      background: rgba(216, 255, 74, 0.12);
-      border: 1px solid rgba(216, 255, 74, 0.3);
-      color: #ecfccb;
-      margin-bottom: 0;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-    }
-
-    /* Kinetic Marquee */
-    .marquee {
-      position: relative;
-      z-index: 2;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.015);
-      padding: 16px 0;
-      overflow: hidden;
-      margin: 12px 0 72px;
-    }
-
-    .marquee-track {
-      display: flex;
-      gap: 36px;
-      width: max-content;
-      animation: scroll 28s linear infinite;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-    }
-
-    .marquee-track span b {
-      color: var(--accent);
-      font-weight: 500;
-      margin-right: 10px;
-    }
-
-    @keyframes scroll {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-
-    /* Section headers */
-    section {
-      margin-bottom: 92px;
-    }
-
-    .sec-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 10px;
-    }
-
-    .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 24px;
-      margin-bottom: 32px;
-      flex-wrap: wrap;
-    }
-
-    .sec-head h2 {
-      font-family: 'Unbounded', sans-serif;
-      font-size: clamp(22px, 3vw, 34px);
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-    }
-
-    .sec-head p {
-      color: var(--muted);
-      font-size: 15px;
-      max-width: 390px;
-    }
-
-    /* Spotlight Bento Cards */
-    .spotlight {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      overflow: hidden;
-      transition: border-color 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .spotlight::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(
-        420px circle at var(--mx, 50%) var(--my, 50%),
-        rgba(216, 255, 74, 0.1),
-        transparent 60%
-      );
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .spotlight:hover::before { opacity: 1; }
-    .spotlight:hover {
-      border-color: rgba(255, 255, 255, 0.22);
-      transform: translateY(-3px);
-    }
-
-    /* Visual Gallery Bento */
-    .gallery-bento {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr 1fr 1fr;
-      gap: 16px;
-    }
-
-    .shot-card {
-      cursor: zoom-in;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .shot-img-wrap {
-      position: relative;
-      aspect-ratio: 3 / 4;
-      background: #0c0c10;
-      overflow: hidden;
-    }
-
-    .shot-card.wide .shot-img-wrap {
-      aspect-ratio: 1 / 1;
-      height: 100%;
-    }
-
-    .shot-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .shot-card:hover .shot-img-wrap img {
-      transform: scale(1.04);
-    }
-
-    .shot-info {
-      position: relative;
-      z-index: 2;
-      padding: 14px 16px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .shot-info strong { font-size: 14px; display: block; }
-    .shot-info small { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
-    .zoom-badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--accent);
-      opacity: 0.85;
-    }
-
-    /* Asymmetric Projects Bento */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .span-7 { grid-column: span 7; }
-    .span-5 { grid-column: span 5; }
-    .span-6 { grid-column: span 6; }
-
-    .bento-inner {
-      position: relative;
-      z-index: 2;
-      padding: 28px;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .chip {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-
-    .live-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--live);
-    }
-
-    .bento-inner h3 {
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-
-    .bento-inner p {
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .check-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 14px;
-      color: #d9d9e3;
-    }
-
-    .check-list li {
-      padding-left: 18px;
-      position: relative;
-    }
-
-    .check-list li::before {
-      content: "→";
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-
-    .price-tag {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 16px;
-      color: var(--accent);
-    }
-
-    .action-link {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: color 0.15s ease;
-    }
-
-    .action-link:hover { color: var(--accent); }
-
-    /* Interactive Price Calculator */
-    .calc-box {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 0;
-      border-radius: 26px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      overflow: hidden;
-    }
-
-    .calc-left {
-      padding: 34px;
-    }
-
-    .calc-group {
-      margin-bottom: 24px;
-    }
-
-    .calc-group:last-child { margin-bottom: 0; }
-
-    .calc-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 12px;
-      display: block;
-    }
-
-    .pill-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .opt-pill {
-      padding: 10px 16px;
-      border-radius: 11px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-strong);
-      color: #d4d4df;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .opt-pill:hover {
-      border-color: rgba(255, 255, 255, 0.35);
-      color: var(--text);
-    }
-
-    .opt-pill.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-ink);
-    }
-
-    .calc-right {
-      padding: 34px;
-      background:
-        radial-gradient(circle at 100% 0%, rgba(155, 123, 255, 0.22), transparent 60%),
-        var(--surface-2);
-      border-left: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .est-price {
-      font-family: 'Unbounded', sans-serif;
-      font-size: clamp(30px, 3.6vw, 44px);
-      line-height: 1.1;
-      color: var(--accent);
-      margin: 8px 0 6px;
-    }
-
-    .est-time {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      color: #d4d4df;
-    }
-
-    .est-summary {
-      font-size: 13px;
-      color: var(--muted);
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      line-height: 1.6;
-    }
-
-    /* Footer CTA */
-    .final-cta {
-      border-radius: 28px;
-      padding: 52px 40px;
-      background:
-        radial-gradient(ellipse at 15% 0%, rgba(216, 255, 74, 0.14), transparent 55%),
-        radial-gradient(ellipse at 90% 100%, rgba(155, 123, 255, 0.2), transparent 55%),
-        var(--surface);
-      border: 1px solid var(--border-strong);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 28px;
-      flex-wrap: wrap;
-      margin-bottom: 40px;
-    }
-
-    .final-cta h2 {
-      font-family: 'Unbounded', sans-serif;
-      font-size: clamp(22px, 3vw, 34px);
-      line-height: 1.15;
-      margin-bottom: 10px;
-    }
-
-    .final-cta p {
-      color: var(--muted);
-      max-width: 520px;
-      font-size: 15px;
-    }
-
-    .foot-bar {
-      padding: 20px 0 56px;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    /* Scroll reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .reveal.in {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Lightbox */
-    .lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(5, 5, 8, 0.92);
-      backdrop-filter: blur(8px);
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      cursor: zoom-out;
-    }
-
-    .lightbox.open { display: flex; }
-
-    .lightbox img {
-      max-width: 96%;
-      max-height: 92vh;
-      border-radius: 14px;
-      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.7);
-    }
-
-    @media (max-width: 980px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .hero-stage { height: 400px; }
-      .gallery-bento { grid-template-columns: repeat(2, 1fr); }
-      .span-7, .span-5, .span-6 { grid-column: span 12; }
-      .calc-box { grid-template-columns: 1fr; }
-      .calc-right { border-left: 0; border-top: 1px solid var(--border); }
-    }
-
-    @media (max-width: 620px) {
-      .nav-links { display: none; }
-      .hero { padding: 40px 0 36px; }
-      .hero-stage { height: 360px; }
-      .stage-card-img { width: 175px; right: 12px; top: 14px; }
-      .bot-sim { width: calc(100% - 24px); left: 12px; bottom: 12px; }
-      .gallery-bento { grid-template-columns: 1fr 1fr; gap: 10px; }
-      .shot-info { padding: 10px 12px; }
-      .zoom-badge { display: none; }
-      .calc-left, .calc-right { padding: 24px; }
-      .final-cta { padding: 34px 22px; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Руслан Халматов — Telegram-боты с ИИ и карточки для WB и Ozon</title>
+  <meta name="description" content="Разрабатываю Telegram-ботов, автоматизирую работу с данными и оформляю карточки товаров. Примеры работ, интерактивные демо и расчёт стоимости.">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="portfolio.css">
+  <script defer src="portfolio.js"></script>
 </head>
 <body>
-  <div class="ambient"></div>
-
-  <div class="nav-wrap">
-    <header class="navbar">
-      <a class="brand" href="#">
-        <span class="brand-dot"></span>
-        Руслан Халматов
-      </a>
-      <nav class="nav-links">
-        <a href="#gallery">Карточки WB/Ozon</a>
-        <a href="#projects">Боты 24/7</a>
-        <a href="#calculator">Калькулятор</a>
-      </nav>
-      <a class="nav-btn" href="https://t.me/ruslaann" target="_blank">Написать в TG ↗</a>
-    </header>
-  </div>
-
-  <main>
-    <div class="container">
-      <section class="hero" style="margin-bottom: 20px;">
-        <div class="hero-grid">
-          <div>
-            <div class="status-pill">
-              <span class="pulse"></span>
-              Свободен для заказов · старт сегодня
-            </div>
-            <h1>Боты с ИИ, скрипты и <span class="hl">карточки WB / Ozon</span> под ключ</h1>
-            <p class="hero-sub">
-              Автоматизирую рутину бизнеса и оформляю продающий визуал для маркетплейсов.
-              Общаюсь в чате без лишних созвонов, простые задачи сдаю за 1 день.
-            </p>
-            <div class="hero-cta">
-              <a class="btn btn-acid" href="https://t.me/ruslaann" target="_blank">Обсудить задачу в Telegram</a>
-              <a class="btn btn-glass" href="#calculator">Рассчитать цену</a>
-            </div>
-            <div class="hero-metrics">
-              <div class="metric">
-                <strong>1 день</strong>
-                <span>срок простых задач</span>
-              </div>
-              <div class="metric">
-                <strong>24/7</strong>
-                <span>живые боты в сети</span>
-              </div>
-              <div class="metric">
-                <strong>0 ₽</strong>
-                <span>тест на ваших данных</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="hero-stage">
-            <div class="stage-grid-bg"></div>
-            <img
-              class="stage-card-img"
-              src="img/glasses_bento.jpg"
-              alt="Пример карточки очков WB"
-              onclick="openLightbox('img/glasses_bento.jpg')"
-            >
-            <div class="bot-sim">
-              <div class="bot-sim-head">
-                <span>@garage24_ruslan_demo_bot</span>
-                <small>● ONLINE 24/7</small>
-              </div>
-              <div class="bubble user">Сколько стоит полировка + керамика?</div>
-              <div class="bubble bot">Полировка от 14 000 ₽, керамика от 18 000 ₽. В комплексе действует скидка 10%. Оформить запись?</div>
-              <div class="bubble lead">✓ Новая заявка #14 отправлена админу + CSV</div>
-            </div>
-          </div>
-        </div>
-      </section>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tg" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.87 3.2c-.35-.3-.93-.23-1.42-.05L2.6 10.1c-1.24.48-1.2 1.21-.18 1.55l4.6 1.46 10.72-6.75c.5-.3.93-.14.55.23l-8.74 7.9-.33 4.65c.48 0 .69-.21.96-.47l2.27-2.2 4.72 3.48c.87.48 1.48.24 1.7-.81L22.1 4.6c.12-.65.04-1.15-.23-1.4Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.2m3.8 0h.2m3.8 0h.2M8 17h.2m3.8 0h.2m3.8 0h.2"/></symbol>
+</svg>
+<header><div class="wrap bar">
+  <a class="brand" href="#"><span>РХ</span>Руслан Халматов</a>
+  <nav id="menu"><a href="#gallery">Карточки</a><a href="#projects">Боты и проекты</a><a href="#calculator">Калькулятор</a></nav>
+  <a class="contact" href="https://t.me/ruslaann" target="_blank" rel="noopener"><svg><use href="#tg"/></svg>@ruslaann</a>
+  <button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Меню"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></svg></button>
+</div></header>
+<main>
+<div class="intro"><div class="wrap hero">
+  <div class="copy">
+    <div class="status">Принимаю заказы</div>
+    <h1>Telegram-боты<br>и карточки для<br><em>WB и Ozon</em></h1>
+    <p>Создаю ботов с ИИ, автоматизирую приём заявок и оформляю карточки товаров для маркетплейсов.</p>
+    <div class="actions">
+      <a class="btn" href="https://t.me/ruslaann" target="_blank" rel="noopener"><svg><use href="#tg"/></svg>Обсудить проект</a>
+      <a class="btn outline" href="#calculator"><svg><use href="#calc"/></svg>Рассчитать цену</a>
     </div>
-
-    <div class="marquee">
-      <div class="marquee-track">
-        <span><b>01</b>TELEGRAM-БОТЫ С ИИ 24/7</span>
-        <span><b>02</b>КАРТОЧКИ И ИНФОГРАФИКА WB / OZON</span>
-        <span><b>03</b>PDF-ПРАЙСЫ В ЧИСТЫЙ EXCEL</span>
-        <span><b>04</b>ИИ-КОНТРОЛЬ ЗВОНКОВ МЕНЕДЖЕРОВ</span>
-        <span><b>05</b>ПАРСИНГ И РАДАРЫ ЗАКАЗОВ</span>
-        <span><b>06</b>ОФИЦИАЛЬНО · САМОЗАНЯТЫЙ</span>
-        <span><b>01</b>TELEGRAM-БОТЫ С ИИ 24/7</span>
-        <span><b>02</b>КАРТОЧКИ И ИНФОГРАФИКА WB / OZON</span>
-        <span><b>03</b>PDF-ПРАЙСЫ В ЧИСТЫЙ EXCEL</span>
-        <span><b>04</b>ИИ-КОНТРОЛЬ ЗВОНКОВ МЕНЕДЖЕРОВ</span>
-        <span><b>05</b>ПАРСИНГ И РАДАРЫ ЗАКАЗОВ</span>
-        <span><b>06</b>ОФИЦИАЛЬНО · САМОЗАНЯТЫЙ</span>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <div class="print"><img src="img/glasses_model.jpg" alt="" fetchpriority="high"><div>Коллекция очков <span>UV400</span></div></div>
+    <div class="phone">
+      <div class="screen">
+        <div class="os">9:41 <i></i><svg viewBox="0 0 60 14"><path d="M1 12V9m4 3V7m4 5V5m4 7V2M20 5q7-6 14 0m-12 3q5-4 10 0m-7 3q2-2 4 0M58 6v3"/><rect x="39" y="2" width="16" height="10" rx="2"/><path stroke-width="5" d="M42 7h10"/></svg></div>
+        <div class="chathead"><span>‹</span><strong>Garage24<small>бот</small></strong><b>G</b></div>
+        <div class="dialogue">
+          <small>Сегодня</small>
+          <div class="out">Сколько стоит полировка с керамикой?<time>9:39 ✓✓</time></div>
+          <div>Полировка от 14 000 ₽, керамика от 18 000 ₽.<br>Вместе дешевле на 10%.<br><br>Записать вас?<time>9:39</time></div>
+          <div class="out">Да, завтра в 12:00<time>9:40 ✓✓</time></div>
+          <div>Готово! Ждём вас завтра в 12:00.<time>9:41</time></div>
+        </div>
+        <div class="field"><svg><path d="M20 12 11 21A6 6 0 0 1 3 13L14 2a4 4 0 0 1 6 6L9 19a2 2 0 0 1-3-3L16 6"/></svg><span>Сообщение</span><svg><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4"/></svg></div>
       </div>
     </div>
-
-    <div class="container">
-      <section id="gallery" class="reveal">
-        <div class="sec-tag">01 / Визуал для маркетплейсов</div>
-        <div class="sec-head">
-          <h2>Карточки и ИИ-съёмка для WB / Ozon</h2>
-          <p>Студийный свет, бенто-вёрстка и чистая типографика без опечаток. Нажмите на любую карточку для просмотра.</p>
-        </div>
-
-        <div class="gallery-bento">
-          <div class="spotlight shot-card wide" onclick="openLightbox('img/glasses_bento.jpg')">
-            <div class="shot-img-wrap">
-              <img src="img/glasses_bento.jpg" alt="Премиум бенто-карточка очков">
-            </div>
-            <div class="shot-info">
-              <div>
-                <strong>Очки UV400</strong>
-                <small>Бенто-инфографика</small>
-              </div>
-              <span class="zoom-badge">↗</span>
-            </div>
-          </div>
-
-          <div class="spotlight shot-card wide" onclick="openLightbox('img/wb_serum_vitc_2k.png')">
-            <div class="shot-img-wrap">
-              <img src="img/wb_serum_vitc_2k.png" alt="Карточка сыворотки с витамином C 2K">
-            </div>
-            <div class="shot-info">
-              <div>
-                <strong>Сыворотка Vitamin C · 2K</strong>
-                <small>Косметика · Ozon / WB</small>
-              </div>
-              <span class="zoom-badge">↗</span>
-            </div>
-          </div>
-
-          <div class="spotlight shot-card" onclick="openLightbox('img/glasses_model.jpg')">
-            <div class="shot-img-wrap">
-              <img src="img/glasses_model.jpg" alt="ИИ-фотосессия очков на модели">
-            </div>
-            <div class="shot-info">
-              <div>
-                <strong>Очки на модели</strong>
-                <small>ИИ-лукбук 3:4</small>
-              </div>
-              <span class="zoom-badge">↗</span>
-            </div>
-          </div>
-
-          <div class="spotlight shot-card">
-            <div class="shot-img-wrap">
-              <video src="img/wb_mug_video.mp4" poster="img/wb_mug_main.jpg" autoplay loop muted playsinline style="width:100%; height:100%; object-fit:cover; display:block;"></video>
-            </div>
-            <div class="shot-info">
-              <div>
-                <strong>Видеообложка WB</strong>
-                <small>ИИ-анимация 5 сек · 720p</small>
-              </div>
-              <span class="zoom-badge">▶</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="projects" class="reveal">
-        <div class="sec-tag">02 / Живые решения и проекты</div>
-        <div class="sec-head">
-          <h2>Боты 24/7 и автоматизация бизнеса</h2>
-          <p>Telegram-боты и Mini App уже работают в сети 24/7 - можно открыть и протестировать прямо сейчас.</p>
-        </div>
-
-        <div class="bento-grid">
-          <article class="spotlight span-12" style="grid-column: span 12; border-color: rgba(216, 255, 74, 0.35);">
-            <div class="bento-inner" style="flex-direction: row; flex-wrap: wrap; align-items: center; gap: 20px;">
-              <div style="flex: 1 1 500px;">
-                <div class="card-top" style="justify-content: flex-start;">
-                  <span class="chip" style="border-color: rgba(216, 255, 74, 0.4); color: var(--acid);">Флагман · Telegram Mini App + SaaS</span>
-                  <span class="live-tag"><span class="pulse"></span>Онлайн 24/7</span>
-                </div>
-                <h3>SellerOS - кабинет селлера WB / Ozon в Telegram</h3>
-                <p>Полноценное Telegram Mini App с облачной PostgreSQL, авторизацией Telegram WebApp, биллингом через Telegram Stars, реферальной системой и ИИ-инструментами.</p>
-                <ul class="check-list" style="margin-bottom: 0;">
-                  <li>Юнит-экономика WB/Ozon с сохранением товаров (SKU) в облачную БД.</li>
-                  <li>ИИ-генерация SEO-карточек и ответов на отзывы прямо в Mini App.</li>
-                  <li>Пакетная обработка CSV-отзывов и разбор PDF-прайсов в Excel прямо в чате бота.</li>
-                </ul>
-              </div>
-              <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px;">
-                <span class="price-tag">Mini App под ключ от 8 000 ₽</span>
-                <a class="btn btn-acid" href="https://t.me/selleros_AI_bot" target="_blank">Открыть @selleros_AI_bot ↗</a>
-              </div>
-            </div>
-          </article>
-          <article class="spotlight span-7">
-            <div class="bento-inner">
-              <div>
-                <div class="card-top">
-                  <span class="chip">Telegram-бот + CRM</span>
-                  <span class="live-tag"><span class="pulse"></span>Онлайн 24/7</span>
-                </div>
-                <h3>ИИ-консультант и приёмник заявок для бизнеса</h3>
-                <p>Отвечает клиентам круглосуточно строго по вашему прайсу, собирает контакты и сразу шлёт готовые лиды в Telegram.</p>
-                <ul class="check-list">
-                  <li>Не выдумывает цены и защищён от спама.</li>
-                  <li>Встроенная админка в чате: просмотр заявок, экспорт в CSV и смена прайса файлом.</li>
-                  <li>Запускается на сервере 24/7 без дорогих ежемесячных конструкторов.</li>
-                </ul>
-              </div>
-              <div class="card-footer">
-                <span class="price-tag">от 2 500 ₽</span>
-                <a class="action-link" href="https://t.me/garage24_ruslan_demo_bot" target="_blank">Попробовать бота ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="spotlight span-5">
-            <div class="bento-inner">
-              <div>
-                <div class="card-top">
-                  <span class="chip">Для селлеров WB / Ozon</span>
-                  <span class="live-tag"><span class="pulse"></span>Онлайн 24/7</span>
-                </div>
-                <h3>Бот карточек и отзывов</h3>
-                <p>Закрывает ежедневную рутину менеджера маркетплейсов за 1 минуту.</p>
-                <ul class="check-list">
-                  <li>SEO-заголовок, описание и 5 тезисов для инфографики.</li>
-                  <li>Живые ответы на отзывы без канцелярита.</li>
-                  <li>Пакетная обработка CSV прямо в чате бота.</li>
-                </ul>
-              </div>
-              <div class="card-footer">
-                <span class="price-tag">от 2 000 ₽</span>
-                <a class="action-link" href="https://t.me/wbozon_ruslan_demo_bot" target="_blank">Попробовать бота ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="spotlight span-6">
-            <div class="bento-inner">
-              <div>
-                <div class="card-top">
-                  <span class="chip">Интерактивный симулятор</span>
-                  <span class="live-tag"><span class="pulse"></span>Прямо в браузере</span>
-                </div>
-                <h3>Конструктор Telegram-бота под ваш бизнес</h3>
-                <p>Выберите вашу нишу (автосервис, салон, клиника или WB), впишите название компании и протестируйте, как бот общается с клиентом и шлёт лиды в CRM.</p>
-              </div>
-              <div class="card-footer">
-                <span class="chip">Mini App / Web Demo</span>
-                <a class="action-link" href="bot-builder.html">Собрать и покликать ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="spotlight span-6">
-            <div class="bento-inner">
-              <div>
-                <div class="card-top">
-                  <span class="chip">Интерактивный дашборд</span>
-                  <span class="live-tag"><span class="pulse"></span>Прямо в браузере</span>
-                </div>
-                <h3>ИИ-контроль качества звонков РОПа</h3>
-                <p>Визуальный разбор звонков менеджеров: подсветка ошибок в транскрипте, автоматическая оценка 0-5 по чек-листу и готовый вердикт владельцу в Telegram.</p>
-              </div>
-              <div class="card-footer">
-                <span class="price-tag">от 5 000 ₽</span>
-                <a class="action-link" href="call-qa-dashboard.html">Открыть дашборд ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="spotlight span-12" style="grid-column: span 12;">
-            <div class="bento-inner" style="flex-direction: row; flex-wrap: wrap; align-items: center;">
-              <div style="flex: 1 1 480px;">
-                <div class="card-top" style="justify-content: flex-start;">
-                  <span class="chip">Веб-приложение / Telegram Mini App</span>
-                  <span class="live-tag"><span class="pulse"></span>Открывается прямо в браузере</span>
-                </div>
-                <h3>Интерактивный калькулятор юнит-экономики WB и Ozon</h3>
-                <p style="margin-bottom: 0;">Готовый инструмент для селлеров: считает чистую прибыль, маржинальность, ROI, точку безубыточности и реальную логистику с учётом процента выкупа. Показывает, какие веб-сервисы и Mini Apps я могу сделать под ваш бизнес.</p>
-              </div>
-              <div style="display: flex; align-items: center; gap: 14px;">
-                <a class="btn btn-acid" href="wb-calculator.html">Открыть калькулятор ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="spotlight span-6">
-            <div class="bento-inner">
-              <div>
-                <div class="card-top">
-                  <span class="chip">B2B-скрипты и парсинг</span>
-                  <span class="chip">1-2 дня</span>
-                </div>
-                <h3>PDF в Excel, контроль звонков и радар заказов</h3>
-                <p>Готовые модули, которые адаптирую под задачи вашей компании без долгой разработки с нуля:</p>
-                <ul class="check-list">
-                  <li>Перенос прайсов и счетов из PDF/фото в чистый Excel с расчётом наценки.</li>
-                  <li>ИИ-разбор записей звонков менеджеров по чек-листу с отчётом в Telegram.</li>
-                  <li>Мониторинг сайтов и Telegram-каналов 24/7 с фильтром спама.</li>
-                </ul>
-              </div>
-              <div class="card-footer">
-                <span class="price-tag">от 1 500 ₽</span>
-                <a class="action-link" href="https://t.me/ruslaann" target="_blank">Тест на ваших данных ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="spotlight span-6">
-            <div class="bento-inner">
-              <div>
-                <div class="card-top">
-                  <span class="chip">Собственные пет-проекты</span>
-                  <span class="chip">Python / C#</span>
-                </div>
-                <h3>Crypto Quant и 3D-игра на Unity</h3>
-                <p>Делаю не только типовые скрипты, но и сложные инженерные системы с нуля:</p>
-                <ul class="check-list">
-                  <li><strong>Crypto Quant:</strong> бэктестер и виртуальный торговый бот на данных Bybit с учётом комиссий, проскальзывания и стоп-лоссов.</li>
-                  <li><strong>3D FPS на Unity:</strong> собственный игровой проект (C# / Unity) с физикой, управлением и логикой матчей.</li>
-                </ul>
-              </div>
-              <div class="card-footer">
-                <span class="chip">GitHub: Ruslan040107</span>
-                <a class="action-link" href="https://github.com/Ruslan040107" target="_blank">Смотреть GitHub ↗</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="calculator" class="reveal">
-        <div class="sec-tag">03 / Быстрый расчёт</div>
-        <div class="sec-head">
-          <h2>Прикиньте цену и срок за 10 секунд</h2>
-          <p>Выберите нужную задачу и опции - кнопка сразу откроет чат в Telegram с готовым описанием.</p>
-        </div>
-
-        <div class="calc-box">
+    <div class="note"><i><svg><use href="#tg"/></svg></i><div><b>Новая заявка <span>сейчас</span></b>Полировка · завтра, 12:00</div></div>
+  </div>
+</div></div>
+<section class="wrap" id="gallery">
+  <div class="heading"><h2>Карточки товаров</h2><div class="controls"><button aria-label="Предыдущая работа">←</button><button aria-label="Следующая работа">→</button></div></div>
+  <div class="rail">
+    <button class="work" >
+      <span class="picture"><img loading="lazy" src="img/glasses_bento.jpg" alt="Очки UV400"></span>
+      <strong>Очки UV400</strong><small>Инфографика</small>
+    </button>
+    <button class="work" >
+      <span class="picture"><img loading="lazy" src="img/wb_serum_vitc_2k.png" alt="Сыворотка Vitamin C"></span>
+      <strong>Сыворотка Vitamin C</strong><small>Карточка товара</small>
+    </button>
+    <button class="work" >
+      <span class="picture"><img loading="lazy" src="img/glasses_model.jpg" alt="Очки на модели"></span>
+      <strong>Очки на модели</strong><small>ИИ-фотосессия</small>
+    </button>
+    <button class="work" data-video="img/wb_mug_video.mp4">
+      <span class="picture"><img loading="lazy" src="img/wb_mug_main.jpg" alt="Видеообложка"></span>
+      <strong>Видеообложка</strong><small>Видео · 5 сек</small>
+    </button>
+    <button class="work" >
+      <span class="picture"><img loading="lazy" src="img/wb_mug_benefits.jpg" alt="Термокружка"></span>
+      <strong>Термокружка</strong><small>Инфографика</small>
+    </button>
+    <button class="work" >
+      <span class="picture"><img loading="lazy" src="img/wb_bento_serum.jpg" alt="Уход за кожей"></span>
+      <strong>Уход за кожей</strong><small>Инфографика</small>
+    </button></div>
+</section>
+<section class="wrap" id="projects">
+  <h2>Боты и автоматизация</h2>
+  <div class="filters"><button aria-pressed="true">Все проекты</button><button aria-pressed="false">Telegram</button><button aria-pressed="false">Веб-демо</button><button aria-pressed="false">Скрипты и другое</button></div>
+  <div class="grid">
+    <a class="project" data-group="1" href="https://t.me/selleros_AI_bot" target="_blank" rel="noopener">
+      <small><svg><path d="M4 20V10m8 10V4m8 16v-7"/></svg>Telegram Mini App</small>
+      <h3>SellerOS</h3>
+      <p>Кабинет продавца WB и Ozon. Считает прибыль по каждому товару, готовит описания и обрабатывает отзывы из CSV.</p>
+      <div>от 8 000 ₽<span>Открыть <svg><use href="#arrow"/></svg></span></div>
+    </a>
+    <a class="project" data-group="1" href="https://t.me/garage24_ruslan_demo_bot" target="_blank" rel="noopener">
+      <small><svg><path d="M4 18V5h16v13H9l-5 4zM8 10h8m-8 4h5"/></svg>Telegram + CRM</small>
+      <h3>Консультант Garage24</h3>
+      <p>Отвечает по прайсу, собирает контакты и отправляет заявки администратору. Историю можно выгрузить в CSV.</p>
+      <div>от 2 500 ₽<span>Попробовать <svg><use href="#arrow"/></svg></span></div>
+    </a>
+    <a class="project" data-group="1" href="https://t.me/wbozon_ruslan_demo_bot" target="_blank" rel="noopener">
+      <small><svg><path d="M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/></svg>Telegram · WB и Ozon</small>
+      <h3>Карточки и отзывы</h3>
+      <p>Готовит заголовок, описание и пять тезисов для карточки. Помогает отвечать на отзывы покупателей.</p>
+      <div>от 2 000 ₽<span>Попробовать <svg><use href="#arrow"/></svg></span></div>
+    </a>
+    <a class="project" data-group="2" href="bot-builder.html" >
+      <small><svg><path d="M3 7h6m4 0h8M3 17h12m4 0h2M9 4h4v6H9zM15 14h4v6h-4z"/></svg>Веб-демо</small>
+      <h3>Конструктор бота</h3>
+      <p>Выберите нишу, введите название компании и проверьте, как бот отвечает клиенту и передаёт заявку в CRM.</p>
+      <div>Симулятор<span>Собрать бота <svg><use href="#arrow"/></svg></span></div>
+    </a>
+    <a class="project" data-group="2" href="call-qa-dashboard.html" >
+      <small><svg><path d="M2 12h4l3-9 5 18 3-9h5"/></svg>Веб-демо</small>
+      <h3>Анализ звонков</h3>
+      <p>Находит ошибки в разговоре, оценивает работу менеджера по чек-листу и готовит отчёт для руководителя.</p>
+      <div>от 5 000 ₽<span>Открыть <svg><use href="#arrow"/></svg></span></div>
+    </a>
+    <a class="project" data-group="2" href="wb-calculator.html" >
+      <small><svg><path d="M4 2h16v20H4zM8 7h8M8 12h1m6 0h1m-8 5h1m6 0h1"/></svg>Веб-демо</small>
+      <h3>Экономика WB и Ozon</h3>
+      <p>Показывает прибыль, маржинальность, ROI и точку безубыточности с учётом логистики и процента выкупа.</p>
+      <div>Калькулятор<span>Рассчитать <svg><use href="#arrow"/></svg></span></div>
+    </a>
+    <a class="project" data-group="3" href="https://t.me/ruslaann" target="_blank" rel="noopener">
+      <small><svg><path d="M4 3h16v18H4zM4 9h16M4 15h16M10 9v12"/></svg>Скрипты · Python</small>
+      <h3>Автоматизация данных</h3>
+      <p>Переношу прайсы из PDF и фото в Excel, считаю наценку и настраиваю поиск заказов на сайтах и в Telegram.</p>
+      <div>от 1 500 ₽<span>Обсудить <svg><use href="#arrow"/></svg></span></div>
+    </a>
+    <a class="project" data-group="3" href="https://github.com/Ruslan040107" target="_blank" rel="noopener">
+      <small><svg><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg>Личные проекты</small>
+      <h3>Python и Unity</h3>
+      <p>Среди моих проектов — система тестирования стратегий Crypto Quant и трёхмерная игра на C# с собственной логикой матчей.</p>
+      <div>GitHub<span>Профиль <svg><use href="#arrow"/></svg></span></div>
+    </a></div>
+</section>
+<section class="wrap" id="calculator">
+  <h2>Расчёт стоимости</h2>
+  <div class="calc-box">
           <div class="calc-left">
             <div class="calc-group">
               <span class="calc-label">1. Что нужно сделать</span>
@@ -1197,110 +157,28 @@
             </div>
           </div>
 
-          <div class="calc-right">
+          <div class="calc-right" aria-live="polite">
             <div>
               <span class="calc-label">Ориентир по бюджету</span>
               <div class="est-price" id="est-price">от 2 500 ₽</div>
               <div class="est-time" id="est-time">Срок: ~2 дня · чек самозанятого</div>
               <div class="est-summary" id="est-summary">Выбрано: Telegram-бот с ИИ. Перед оплатой покажу рабочий тест на ваших данных.</div>
             </div>
-            <a class="btn btn-acid" id="est-cta" href="https://t.me/ruslaann" target="_blank" style="width: 100%;">Отправить расчёт в Telegram ↗</a>
+            <a class="btn" id="est-cta" href="https://t.me/ruslaann" target="_blank" rel="noopener" style="width: 100%;">Обсудить в Telegram ↗</a>
           </div>
         </div>
       </section>
-
-      <div class="final-cta reveal">
-        <div>
-          <h2>Нужен бот, скрипт или карточки?</h2>
-          <p>Напишите коротко суть задачи в Telegram - без лишних созвонов за 15 минут предложу схему, точную цену и покажу тест на ваших данных.</p>
-        </div>
-        <a class="btn btn-acid" href="https://t.me/ruslaann" target="_blank">Написать @ruslaann ↗</a>
-      </div>
-
-      <footer class="foot-bar">
-        <span>Руслан Халматов · Москва / Удалённо · Самозанятый</span>
-        <span>Telegram: @ruslaann · GitHub: Ruslan040107</span>
-      </footer>
-    </div>
-  </main>
-
-  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
-    <img id="lightbox-img" src="" alt="Просмотр карточки">
-  </div>
-
-  <script>
-    // Spotlight cursor tracking on bento cards
-    document.querySelectorAll('.spotlight').forEach(function (card) {
-      card.addEventListener('mousemove', function (e) {
-        var r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      });
-    });
-
-    // Scroll reveal animation
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) entry.target.classList.add('in');
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
-
-    // Lightbox
-    function openLightbox(src) {
-      document.getElementById('lightbox-img').src = src;
-      document.getElementById('lightbox').classList.add('open');
-    }
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open');
-    });
-
-    // Interactive price calculator
-    var baseBtns = document.querySelectorAll('#base-options .opt-pill');
-    var addonBtns = document.querySelectorAll('#addon-options .opt-pill');
-
-    function updateCalc() {
-      var activeBase = document.querySelector('#base-options .opt-pill.active');
-      var total = parseInt(activeBase.dataset.price, 10);
-      var days = parseInt(activeBase.dataset.days, 10);
-      var names = [activeBase.dataset.name];
-
-      addonBtns.forEach(function (btn) {
-        if (btn.classList.contains('active')) {
-          total += parseInt(btn.dataset.price, 10);
-          var d = parseInt(btn.dataset.days, 10);
-          if (d < 0) days = 1;
-          else days += d;
-          names.push(btn.dataset.name);
-        }
-      });
-
-      var formatted = total.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-      var dayWord = days === 1 ? 'день' : (days <= 4 ? 'дня' : 'дней');
-      document.getElementById('est-price').textContent = 'от ' + formatted + ' ₽';
-      document.getElementById('est-time').textContent = 'Срок: ~' + days + ' ' + dayWord + ' · чек самозанятого';
-      document.getElementById('est-summary').textContent = 'Выбрано: ' + names.join(' + ') + '. Перед оплатой покажу тест на ваших данных.';
-
-      var msg = encodeURIComponent('Привет! Интересует задача: ' + names.join(' + ') + ' (ориентир от ' + formatted + ' ₽).');
-      document.getElementById('est-cta').href = 'https://t.me/ruslaann?text=' + msg;
-    }
-
-    baseBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        baseBtns.forEach(function (b) { b.classList.remove('active'); });
-        btn.classList.add('active');
-        updateCalc();
-      });
-    });
-
-    addonBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        btn.classList.toggle('active');
-        updateCalc();
-      });
-    });
-
-    updateCalc();
-  </script>
+<div class="wrap end">
+  <h2>Обсудим задачу?</h2>
+  <p>Напишите, что хотите получить. Предложу решение и уточню стоимость в чате.</p>
+  <a href="https://t.me/ruslaann" class="btn"><svg><use href="#tg"/></svg>Написать @ruslaann</a>
+</div>
+</main>
+<footer class="wrap"><b>Руслан Халматов</b><span>Москва · Удалённо · Самозанятый</span><a href="https://github.com/Ruslan040107">GitHub ↗</a><a href="#">Наверх ↑</a></footer>
+<dialog aria-label="Просмотр работ">
+  <button class="close" aria-label="Закрыть">×</button>
+  <div class="media"></div>
+  <div class="controls"><button aria-label="Назад">←</button><span aria-live="polite"></span><button aria-label="Вперёд">→</button></div>
+</dialog>
 </body>
 </html>
