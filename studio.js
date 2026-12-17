@@ -28,12 +28,20 @@ if (theme) {
 const language = document.querySelector('.lang');
 language.addEventListener('click', () => {
   language.hash = location.hash;
+  const project = new URLSearchParams(location.search).get('project');
+  if (project && /^[a-z]+$/.test(project)) language.search = '?project=' + project;
 });
 const split = document.querySelector('.compare input');
 if (split) split.oninput = () => split.parentElement.style.setProperty('--split', split.value + '%');
 const form = document.querySelector('.brief form');
 if (form) {
   const request = form.querySelector('textarea');
+  const key = new URLSearchParams(location.search).get('project');
+  const card = [...document.querySelectorAll('a.project')].find(a => a.getAttribute('href').replace(/(-en)?\.html$/, '') === key);
+  if (card && !request.value) {
+    request.value = (root.lang === 'en' ? 'I would like a project similar to ' : 'Меня интересует проект по примеру «') +
+      card.querySelector('h3').textContent.trim() + (root.lang === 'en' ? '. ' : '». ');
+  }
   request.oninput = () => request.setCustomValidity('');
   form.onsubmit = event => {
     event.preventDefault();
