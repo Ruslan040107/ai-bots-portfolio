@@ -29,7 +29,7 @@ const language = document.querySelector('.lang');
 language.addEventListener('click', () => {
   language.hash = location.hash;
   const project = new URLSearchParams(location.search).get('project');
-  if (project && /^[a-z]+$/.test(project)) language.search = '?project=' + project;
+  if (project && /^[a-z-]+$/.test(project)) language.search = '?project=' + project;
 });
 const split = document.querySelector('.compare input');
 if (split) split.oninput = () => split.parentElement.style.setProperty('--split', split.value + '%');

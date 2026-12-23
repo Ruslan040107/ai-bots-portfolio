@@ -46,6 +46,20 @@ header .contact{margin:0;padding:9px 14px}
 .reviews b{color:#ba7420;letter-spacing:.07em}
 .reviews article p{color:#2e322f;font-size:3.3cqw;margin:1.3cqw 0}
 .reviews article small{padding-top:2cqw;border-top:1px solid #e1dfd7}
+.swarm{--art:linear-gradient(135deg,#d6e7e0,#9dbeb2)}
+.swarm article{background:#1c2b26;color:#f4f8f5;width:76%;transform:rotate(-3deg)}
+.swarm b{display:flex;align-items:center;justify-content:space-between;font-size:3.5cqw}
+.art.swarm b span{font-size:2.3cqw;padding:.6cqw 1.9cqw;border-radius:9cqw;background:#2f6b53;color:#d6f5e5;font-weight:750;gap:0}
+.swarm aside{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:2cqw;height:auto;margin:3.5cqw 0 2.5cqw}
+.swarm i{font-style:normal;text-align:center;font-size:2.4cqw;padding:1.9cqw 1cqw;border-radius:2cqw;background:#273e36;color:#cdebd9;border:.35cqw solid #569f80}
+.swarm i:last-child{background:#3a311e;color:#f8d996;border-color:#c9963b}
+.swarm article small{color:#9ab9ab;margin-top:0}
+.xray{--art:linear-gradient(135deg,#ebe1d6,#ccb6a8)}
+.xray article{position:relative;width:44%;padding:0;overflow:hidden;border-radius:3.2cqw;transform:rotate(5deg);background:#1b1f1e}
+.xray img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.xray article::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 52% 46%,#ff592499 0,#ffb80066 26%,#1dc99344 50%,transparent 72%);mix-blend-mode:screen;pointer-events:none}
+.art.xray span{position:absolute;top:2.2cqw;left:2.2cqw;z-index:1;background:#cb11ab;color:#fff;font-size:2.4cqw;font-weight:800;padding:.7cqw 1.8cqw;border-radius:9cqw;gap:0}
+.xray b{position:absolute;bottom:2.2cqw;right:2.2cqw;z-index:1;background:#14201de6;color:#9ef0c7;font-size:2.5cqw;padding:.8cqw 1.9cqw;border-radius:2cqw;border:.35cqw dashed #9ef0c7}
 .project:not(:has(.pdf)):hover article{transform:translateY(-1cqw)}
 .project:hover h3{color:var(--green)}
 .about,.brief,.storytop{display:grid;align-items:center;grid-template-columns:1fr 1.15fr;gap:7%}

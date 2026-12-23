@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Swarm Arena - Real-Time Multi-Agent Simulator - Ruslan Khalmatov</title>
+  <meta name="description" content="Interactive in-browser multi-agent AI swarm simulator: live SVG DAG, fault injection, circuit-breaker recovery, telemetry vs monolithic prompt, and Python asyncio export.">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="portfolio.css?v=4">
+  <link rel="stylesheet" href="studio.css?v=5">
+  <link rel="stylesheet" href="swarm-arena.css?v=1">
+  <link rel="icon" href="mark.svg">
+  <script src="theme.js"></script>
+  <script defer src="studio.js?v=4"></script>
+  <script defer src="swarm-arena.js?v=1"></script>
+  <link rel="canonical" href="https://ruslan040107.github.io/ai-bots-portfolio/swarm-arena-en.html">
+  <link rel="alternate" hreflang="ru" href="https://ruslan040107.github.io/ai-bots-portfolio/swarm-arena.html">
+  <link rel="alternate" hreflang="en" href="https://ruslan040107.github.io/ai-bots-portfolio/swarm-arena-en.html">
+  <meta property="og:title" content="Agent Swarm Arena - Real-Time Multi-Agent Simulator - Ruslan Khalmatov">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ruslan040107.github.io/ai-bots-portfolio/swarm-arena-en.html">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tg" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.87 3.2c-.35-.3-.93-.23-1.42-.05L2.6 10.1c-1.24.48-1.2 1.21-.18 1.55l4.6 1.46 10.72-6.75c.5-.3.93-.14.55.23l-8.74 7.9-.33 4.65c.48 0 .69-.21.96-.47l2.27-2.2 4.72 3.48c.87.48 1.48.24 1.7-.81L22.1 4.6c.12-.65.04-1.15-.23-1.4Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.2m3.8 0h.2m3.8 0h.2M8 17h.2m3.8 0h.2m3.8 0h.2"/></symbol>
+</svg>
+<header><div class="wrap bar">
+  <a class="brand" href="index-en.html"><span>RK</span>Ruslan Khalmatov</a>
+  <nav id="menu"><a href="index-en.html#projects">Projects</a><a href="index-en.html#gallery">Design</a><a href="index-en.html#about">About</a><a href="index-en.html#calculator">Pricing</a><a href="index-en.html#brief">Contact</a></nav>
+  <div class="tools">
+    <a class="lang" href="swarm-arena.html" hreflang="ru">RU</a>
+    <button class="theme" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button>
+    <a class="contact" href="https://t.me/ruslaann" target="_blank" rel="noopener"><svg><use href="#tg"/></svg>@ruslaann</a>
+    <button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></svg></button>
+  </div>
+</div></header>
+
+<main>
+<section class="wrap story arena-story">
+  <a class="backlink" href="index-en.html#projects">← All projects</a>
+
+  <div class="arena-hero">
+    <div>
+      <b class="kicker">Multi-Agent Orchestration · Live Demo</b>
+      <h1>Agent Swarm <em>Arena</em></h1>
+      <p class="lead">Real-time multi-agent swarm simulator running locally in your browser. Pick a scenario or type your own goal, inject a live failure, and watch the circuit-breaker, retry loop, and Critic/QA gate recover automatically.</p>
+    </div>
+    <div class="arena-meta">
+      <div class="arena-chips">
+        <span class="arena-chip live">100% Client-Side</span>
+        <span class="arena-chip">Zero Backend / No VPN</span>
+      </div>
+      <small>SVG DAG · Circuit Breaker · Python asyncio export</small>
+    </div>
+  </div>
+
+  <div class="arena-panel arena-controls" aria-label="Simulation controls">
+    <div class="controls-row">
+      <div class="scenario-group" role="group" aria-label="Scenario selector">
+        <button type="button" class="scenario-btn" data-scenario="wb_audit" aria-pressed="true">1. WB/Ozon Card Audit</button>
+        <button type="button" class="scenario-btn" data-scenario="hr_screen" aria-pressed="false">2. HR Resume Screening</button>
+        <button type="button" class="scenario-btn" data-scenario="devops_triage" aria-pressed="false">3. DevOps Incident Triage</button>
+        <button type="button" class="scenario-btn" data-scenario="custom" aria-pressed="false">4. Custom Task</button>
+      </div>
+      <div class="run-actions">
+        <button type="button" id="btn-run" class="btn">▶ Run Swarm</button>
+        <button type="button" id="btn-fault" class="btn-fault" aria-pressed="false">⚡ Inject Failure</button>
+      </div>
+    </div>
+
+    <div id="custom-box" class="custom-box" hidden>
+      <label for="custom-task-input">Enter any goal - the router will break it down into agent subtasks, estimate tokens, and execute the graph</label>
+      <div class="custom-input-row">
+        <input id="custom-task-input" type="text" maxlength="260" placeholder="Example: Audit 50 SaaS onboarding reviews and build a prioritized UX fix plan">
+        <button type="button" id="btn-custom-run" class="btn">Build &amp; Run</button>
+      </div>
+      <div class="custom-presets" aria-label="Sample goals">
+        <button type="button" class="preset-chip" data-preset="Build a weekly competitor pricing & promo digest for 5 e-commerce brands">Competitor digest</button>
+        <button type="button" class="preset-chip" data-preset="Review a supplier contract for hidden penalty clauses and draft redlines">Contract risk audit</button>
+        <button type="button" class="preset-chip" data-preset="Design a Telegram booking bot specification for a dental clinic with CRM sync">Bot architecture spec</button>
+      </div>
+    </div>
+
+    <div class="config-strip">
+      <label class="cfg-item">Failure mode
+        <select id="cfg-fault-mode">
+          <option value="502_timeout">502 API Timeout (Circuit Breaker)</option>
+          <option value="critic_reject">Critic QA Reject (Revision Loop)</option>
+          <option value="both">Both Faults (502 + QA Reject)</option>
+        </select>
+      </label>
+      <label class="cfg-item">Topology
+        <select id="cfg-topology">
+          <option value="parallel_6">Parallel Swarm (6 nodes)</option>
+          <option value="strict_dual">Strict Dual-Review (6 nodes)</option>
+          <option value="fast_4">Fast Pipeline (4 nodes)</option>
+        </select>
+      </label>
+      <label class="cfg-item">Retries
+        <select id="cfg-retries">
+          <option value="1">1 retry</option>
+          <option value="2" selected>2 retries</option>
+          <option value="3">3 retries</option>
+        </select>
+      </label>
+      <button type="button" id="cfg-fallback" class="cfg-toggle" aria-pressed="true">Fallback model: ON</button>
+      <button type="button" id="cfg-speed" class="cfg-toggle" aria-pressed="false">Speed: 1x</button>
+    </div>
+  </div>
+
+  <div class="arena-grid">
+    <div class="arena-panel dag-panel">
+      <div class="panel-head">
+        <div class="panel-title">
+          <span>Swarm Topology (DAG)</span>
+          <span id="run-status-pill" class="run-pill" data-state="idle">IDLE</span>
+        </div>
+        <div class="dag-legend" aria-label="Node state legend">
+          <span><i class="dot idle"></i>Idle</span>
+          <span><i class="dot thinking"></i>Thinking</span>
+          <span><i class="dot done"></i>Done</span>
+          <span><i class="dot error"></i>Error</span>
+          <span><i class="dot fallback"></i>Fallback</span>
+        </div>
+      </div>
+
+      <div class="dag-stage">
+        <svg id="dag-svg" viewBox="0 0 920 440" role="img" aria-label="Interactive multi-agent swarm DAG"></svg>
+      </div>
+
+      <div class="dag-foot">
+        <span id="dag-hint">Click any node in the graph to inspect its system prompt, payload, and output.</span>
+        <span id="cb-indicator" class="cb-indicator" data-cb="closed">CB: CLOSED · 0 faults</span>
+      </div>
+    </div>
+
+    <aside class="arena-panel inspector-panel" aria-label="Agent inspector and trace">
+      <div class="insp-tabs" role="tablist">
+        <button type="button" class="insp-tab" role="tab" data-tab="node" aria-selected="true">Node Inspector</button>
+        <button type="button" class="insp-tab" role="tab" data-tab="trace" aria-selected="false">Event Trace</button>
+        <button type="button" class="insp-tab" role="tab" data-tab="output" aria-selected="false">Final Output</button>
+      </div>
+      <div id="insp-body" class="insp-body" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <div class="telemetry-section">
+    <div class="kpi-grid" aria-label="Live telemetry">
+      <div class="kpi-card">
+        <small>Total Tokens</small>
+        <div id="kpi-tokens" class="kpi-val">0</div>
+        <div id="kpi-tokens-sub" class="kpi-sub">in 0 · out 0</div>
+      </div>
+      <div class="kpi-card">
+        <small>Wall-Clock Latency</small>
+        <div id="kpi-latency" class="kpi-val">0 ms</div>
+        <div id="kpi-latency-sub" class="kpi-sub">parallel execution</div>
+      </div>
+      <div class="kpi-card">
+        <small>Estimated Cost</small>
+        <div id="kpi-cost" class="kpi-val">$0.0000</div>
+        <div id="kpi-cost-sub" class="kpi-sub">0.00 ₽ per run</div>
+      </div>
+      <div class="kpi-card">
+        <small>Pipeline Resilience</small>
+        <div id="kpi-resilience" class="kpi-val">0 / 0</div>
+        <div id="kpi-resilience-sub" class="kpi-sub">faults · auto-recoveries</div>
+      </div>
+    </div>
+
+    <div class="arena-panel compare-panel">
+      <div class="compare-head">
+        <h2>Multi-Agent Swarm vs Single Monolithic Prompt</h2>
+        <span id="cmp-verdict" class="verdict-badge">Ready to benchmark</span>
+      </div>
+      <div class="compare-grid">
+        <div class="cmp-metric">
+          <div class="cmp-metric-title">Output Reliability</div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Agent Swarm</span><strong id="cmp-rel-swarm">98.4%</strong></div>
+            <div class="bar-track"><div id="bar-rel-swarm" class="bar-fill swarm" style="width:98.4%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Monolithic Prompt</span><strong id="cmp-rel-mono">71.0%</strong></div>
+            <div class="bar-track"><div id="bar-rel-mono" class="bar-fill mono" style="width:71%"></div></div>
+          </div>
+        </div>
+
+        <div class="cmp-metric">
+          <div class="cmp-metric-title">Latency (Wall-Clock)</div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Swarm (parallel branches)</span><strong id="cmp-lat-swarm">2 840 ms</strong></div>
+            <div class="bar-track"><div id="bar-lat-swarm" class="bar-fill swarm" style="width:58%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Monolith (single long call)</span><strong id="cmp-lat-mono">4 920 ms</strong></div>
+            <div class="bar-track"><div id="bar-lat-mono" class="bar-fill mono" style="width:100%"></div></div>
+          </div>
+        </div>
+
+        <div class="cmp-metric">
+          <div class="cmp-metric-title">Run Cost</div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Swarm (model routing)</span><strong id="cmp-cost-swarm">$0.0074 (0.68 ₽)</strong></div>
+            <div class="bar-track"><div id="bar-cost-swarm" class="bar-fill swarm" style="width:52%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Monolith (heavy model only)</span><strong id="cmp-cost-mono">$0.0142 (1.31 ₽)</strong></div>
+            <div class="bar-track"><div id="bar-cost-mono" class="bar-fill mono" style="width:100%"></div></div>
+          </div>
+        </div>
+      </div>
+      <p id="cmp-note" class="compare-note">A monolithic prompt mixes research, drafting, and self-checking in one context: a single API timeout or hallucination ruins the entire output. A swarm isolates each role, routes cheap models where possible, and catches defects before delivery.</p>
+    </div>
+  </div>
+
+  <div class="export-panel">
+    <div class="export-top">
+      <div class="export-copy">
+        <h2>Export Runnable Python Orchestrator</h2>
+        <p>Generates a clean <code>swarm_pipeline.py</code> built on standard library <code>asyncio</code> reflecting your current topology, retry limit, circuit-breaker, and fallback model settings. Zero external packages required to test.</p>
+        <div id="export-tags" class="export-tags"></div>
+      </div>
+      <div class="export-actions">
+        <button type="button" id="btn-download-py" class="btn">Download swarm_pipeline.py ↓</button>
+        <button type="button" id="btn-copy-py" class="btn outline">Copy code</button>
+        <button type="button" id="btn-toggle-code" class="btn outline" aria-expanded="false">Preview code</button>
+      </div>
+    </div>
+    <div id="code-preview-wrap" class="code-preview-wrap" hidden>
+      <div class="code-preview-head">
+        <span>swarm_pipeline.py</span>
+        <span>Python 3.10+ · asyncio</span>
+      </div>
+      <pre id="code-preview" class="code-preview"></pre>
+    </div>
+  </div>
+
+  <div class="steps">
+    <article>
+      <span>01</span>
+      <h2 class="minor">Why a swarm beats one prompt</h2>
+      <p>Packing research, math, schema validation, and editing into a single prompt causes attention drift and broken JSON. Dedicated agents keep each prompt focused and auditable.</p>
+    </article>
+    <article>
+      <span>02</span>
+      <h2 class="minor">Production fault tolerance</h2>
+      <p>External LLM endpoints throw 502s and rate limits. A circuit breaker isolates failing providers, exponential backoff handles transient drops, and fallback routing keeps the pipeline alive.</p>
+    </article>
+    <article>
+      <span>03</span>
+      <h2 class="minor">Ready for real workloads</h2>
+      <p>The same DAG pattern powers Telegram business bots, marketplace audit pipelines, call QA systems, and internal ops assistants using OpenAI, Claude, DeepSeek, or self-hosted vLLM.</p>
+    </article>
+  </div>
+
+  <div class="caseend">
+    <a class="btn" href="index-en.html?project=swarm-arena#brief">Discuss a multi-agent system · from 8 000 ₽</a>
+    <a class="backlink" href="pdf-en.html">Next · Price list converter →</a>
+  </div>
+</section>
+</main>
+
+<footer class="wrap"><b>Ruslan Khalmatov</b><span>Moscow · Remote · Self-employed</span><a href="https://t.me/ruslaann">Telegram ↗</a><a href="https://github.com/Ruslan040107">GitHub ↗</a><a href="#">Top ↑</a></footer>
+</body>
+</html>

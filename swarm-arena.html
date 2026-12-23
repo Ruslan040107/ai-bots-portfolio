@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Swarm Arena - Симулятор мультиагентного роя - Руслан Халматов</title>
+  <meta name="description" content="Интерактивный симулятор мультиагентного ИИ-роя в браузере: DAG-граф, инъекция сбоев, circuit-breaker, телеметрия и экспорт asyncio-пайплайна на Python.">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="portfolio.css?v=4">
+  <link rel="stylesheet" href="studio.css?v=5">
+  <link rel="stylesheet" href="swarm-arena.css?v=1">
+  <link rel="icon" href="mark.svg">
+  <script src="theme.js"></script>
+  <script defer src="studio.js?v=4"></script>
+  <script defer src="swarm-arena.js?v=1"></script>
+  <link rel="canonical" href="https://ruslan040107.github.io/ai-bots-portfolio/swarm-arena.html">
+  <link rel="alternate" hreflang="ru" href="https://ruslan040107.github.io/ai-bots-portfolio/swarm-arena.html">
+  <link rel="alternate" hreflang="en" href="https://ruslan040107.github.io/ai-bots-portfolio/swarm-arena-en.html">
+  <meta property="og:title" content="Agent Swarm Arena - Симулятор мультиагентного роя - Руслан Халматов">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ruslan040107.github.io/ai-bots-portfolio/swarm-arena.html">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tg" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.87 3.2c-.35-.3-.93-.23-1.42-.05L2.6 10.1c-1.24.48-1.2 1.21-.18 1.55l4.6 1.46 10.72-6.75c.5-.3.93-.14.55.23l-8.74 7.9-.33 4.65c.48 0 .69-.21.96-.47l2.27-2.2 4.72 3.48c.87.48 1.48.24 1.7-.81L22.1 4.6c.12-.65.04-1.15-.23-1.4Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.2m3.8 0h.2m3.8 0h.2M8 17h.2m3.8 0h.2m3.8 0h.2"/></symbol>
+</svg>
+<header><div class="wrap bar">
+  <a class="brand" href="index.html"><span>РХ</span>Руслан Халматов</a>
+  <nav id="menu"><a href="index.html#projects">Проекты</a><a href="index.html#gallery">Дизайн</a><a href="index.html#about">Обо мне</a><a href="index.html#calculator">Стоимость</a><a href="index.html#brief">Контакты</a></nav>
+  <div class="tools">
+    <a class="lang" href="swarm-arena-en.html" hreflang="en">EN</a>
+    <button class="theme" aria-label="Тёмная тема" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button>
+    <a class="contact" href="https://t.me/ruslaann" target="_blank" rel="noopener"><svg><use href="#tg"/></svg>@ruslaann</a>
+    <button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Меню"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></svg></button>
+  </div>
+</div></header>
+
+<main>
+<section class="wrap story arena-story">
+  <a class="backlink" href="index.html#projects">← Все проекты</a>
+
+  <div class="arena-hero">
+    <div>
+      <b class="kicker">Мультиагентная оркестрация · Интерактивное демо</b>
+      <h1>Agent Swarm <em>Arena</em></h1>
+      <p class="lead">Симулятор мультиагентного роя в реальном времени. Запустите один из сценариев или введите свою задачу, сломайте узел инъекцией сбоя и посмотрите, как circuit-breaker, ретраи и Critic/QA восстанавливают пайплайн без падения.</p>
+    </div>
+    <div class="arena-meta">
+      <div class="arena-chips">
+        <span class="arena-chip live">Работает в браузере</span>
+        <span class="arena-chip">Без бэкенда и VPN</span>
+      </div>
+      <small>SVG DAG · Circuit Breaker · Python asyncio export</small>
+    </div>
+  </div>
+
+  <div class="arena-panel arena-controls" aria-label="Управление симуляцией">
+    <div class="controls-row">
+      <div class="scenario-group" role="group" aria-label="Выбор сценария">
+        <button type="button" class="scenario-btn" data-scenario="wb_audit" aria-pressed="true">1. Аудит карточки WB/Ozon</button>
+        <button type="button" class="scenario-btn" data-scenario="hr_screen" aria-pressed="false">2. HR скрининг резюме</button>
+        <button type="button" class="scenario-btn" data-scenario="devops_triage" aria-pressed="false">3. DevOps разбор инцидента</button>
+        <button type="button" class="scenario-btn" data-scenario="custom" aria-pressed="false">4. Своя задача</button>
+      </div>
+      <div class="run-actions">
+        <button type="button" id="btn-run" class="btn">▶ Запустить рой</button>
+        <button type="button" id="btn-fault" class="btn-fault" aria-pressed="false">⚡ Инъекция сбоя</button>
+      </div>
+    </div>
+
+    <div id="custom-box" class="custom-box" hidden>
+      <label for="custom-task-input">Опишите любую цель - роутер сам разобьёт её на подзадачи, оценит токены и прогонит через граф</label>
+      <div class="custom-input-row">
+        <input id="custom-task-input" type="text" maxlength="260" placeholder="Например: проанализировать 50 отзывов на кофейню и собрать план правок по приоритету">
+        <button type="button" id="btn-custom-run" class="btn">Собрать и запустить</button>
+      </div>
+      <div class="custom-presets" aria-label="Примеры задач">
+        <button type="button" class="preset-chip" data-preset="Собрать сравнительный дайджест 5 конкурентов в Telegram по ценам и акциям">Дайджест конкурентов</button>
+        <button type="button" class="preset-chip" data-preset="Проверить договор поставки на скрытые штрафы и подготовить протокол разногласий">Аудит договора</button>
+        <button type="button" class="preset-chip" data-preset="Спроектировать Telegram-бота для записи в стоматологию с напоминаниями и CRM">Спецификация бота</button>
+      </div>
+    </div>
+
+    <div class="config-strip">
+      <label class="cfg-item">Сбой
+        <select id="cfg-fault-mode">
+          <option value="502_timeout">502 API Timeout (Circuit Breaker)</option>
+          <option value="critic_reject">Critic QA Reject (цикл правок)</option>
+          <option value="both">Оба сбоя (502 + QA Reject)</option>
+        </select>
+      </label>
+      <label class="cfg-item">Топология
+        <select id="cfg-topology">
+          <option value="parallel_6">Параллельный рой (6 узлов)</option>
+          <option value="strict_dual">Строгий Dual-Review (6 узлов)</option>
+          <option value="fast_4">Быстрый контур (4 узла)</option>
+        </select>
+      </label>
+      <label class="cfg-item">Ретраи
+        <select id="cfg-retries">
+          <option value="1">1 повтор</option>
+          <option value="2" selected>2 повтора</option>
+          <option value="3">3 повтора</option>
+        </select>
+      </label>
+      <button type="button" id="cfg-fallback" class="cfg-toggle" aria-pressed="true">Fallback-модель: ВКЛ</button>
+      <button type="button" id="cfg-speed" class="cfg-toggle" aria-pressed="false">Скорость: 1x</button>
+    </div>
+  </div>
+
+  <div class="arena-grid">
+    <div class="arena-panel dag-panel">
+      <div class="panel-head">
+        <div class="panel-title">
+          <span>Топология роя (DAG)</span>
+          <span id="run-status-pill" class="run-pill" data-state="idle">IDLE</span>
+        </div>
+        <div class="dag-legend" aria-label="Легенда состояний">
+          <span><i class="dot idle"></i>Ожидание</span>
+          <span><i class="dot thinking"></i>Думает</span>
+          <span><i class="dot done"></i>Готово</span>
+          <span><i class="dot error"></i>Сбой</span>
+          <span><i class="dot fallback"></i>Fallback</span>
+        </div>
+      </div>
+
+      <div class="dag-stage">
+        <svg id="dag-svg" viewBox="0 0 920 440" role="img" aria-label="Интерактивный граф мультиагентного роя"></svg>
+      </div>
+
+      <div class="dag-foot">
+        <span id="dag-hint">Нажмите на любой узел графа, чтобы посмотреть его системный промпт, вход и ответ.</span>
+        <span id="cb-indicator" class="cb-indicator" data-cb="closed">CB: CLOSED · 0 сбоев</span>
+      </div>
+    </div>
+
+    <aside class="arena-panel inspector-panel" aria-label="Инспектор агентов и лог">
+      <div class="insp-tabs" role="tablist">
+        <button type="button" class="insp-tab" role="tab" data-tab="node" aria-selected="true">Инспектор узла</button>
+        <button type="button" class="insp-tab" role="tab" data-tab="trace" aria-selected="false">Лог событий</button>
+        <button type="button" class="insp-tab" role="tab" data-tab="output" aria-selected="false">Финальный ответ</button>
+      </div>
+      <div id="insp-body" class="insp-body" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <div class="telemetry-section">
+    <div class="kpi-grid" aria-label="Живая телеметрия">
+      <div class="kpi-card">
+        <small>Всего токенов</small>
+        <div id="kpi-tokens" class="kpi-val">0</div>
+        <div id="kpi-tokens-sub" class="kpi-sub">вход 0 · выход 0</div>
+      </div>
+      <div class="kpi-card">
+        <small>Время выполнения (wall-clock)</small>
+        <div id="kpi-latency" class="kpi-val">0 ms</div>
+        <div id="kpi-latency-sub" class="kpi-sub">параллельный граф</div>
+      </div>
+      <div class="kpi-card">
+        <small>Оценка стоимости</small>
+        <div id="kpi-cost" class="kpi-val">0.00 ₽</div>
+        <div id="kpi-cost-sub" class="kpi-sub">$0.0000 за прогон</div>
+      </div>
+      <div class="kpi-card">
+        <small>Устойчивость контура</small>
+        <div id="kpi-resilience" class="kpi-val">0 / 0</div>
+        <div id="kpi-resilience-sub" class="kpi-sub">сбоев · авто-восстановлений</div>
+      </div>
+    </div>
+
+    <div class="arena-panel compare-panel">
+      <div class="compare-head">
+        <h2>Мультиагентный рой vs Монолитный промпт</h2>
+        <span id="cmp-verdict" class="verdict-badge">Готов к замеру</span>
+      </div>
+      <div class="compare-grid">
+        <div class="cmp-metric">
+          <div class="cmp-metric-title">Надёжность результата</div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Рой агентов</span><strong id="cmp-rel-swarm">98.4%</strong></div>
+            <div class="bar-track"><div id="bar-rel-swarm" class="bar-fill swarm" style="width:98.4%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Один монолитный промпт</span><strong id="cmp-rel-mono">71.0%</strong></div>
+            <div class="bar-track"><div id="bar-rel-mono" class="bar-fill mono" style="width:71%"></div></div>
+          </div>
+        </div>
+
+        <div class="cmp-metric">
+          <div class="cmp-metric-title">Скорость ответа (латентность)</div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Рой (параллельные ветки)</span><strong id="cmp-lat-swarm">2 840 ms</strong></div>
+            <div class="bar-track"><div id="bar-lat-swarm" class="bar-fill swarm" style="width:58%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Монолит (один длинный вызов)</span><strong id="cmp-lat-mono">4 920 ms</strong></div>
+            <div class="bar-track"><div id="bar-lat-mono" class="bar-fill mono" style="width:100%"></div></div>
+          </div>
+        </div>
+
+        <div class="cmp-metric">
+          <div class="cmp-metric-title">Стоимость прогона</div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Рой (маршрутизация моделей)</span><strong id="cmp-cost-swarm">0.68 ₽ ($0.0074)</strong></div>
+            <div class="bar-track"><div id="bar-cost-swarm" class="bar-fill swarm" style="width:52%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Монолит (тяжёлая модель на всё)</span><strong id="cmp-cost-mono">1.31 ₽ ($0.0142)</strong></div>
+            <div class="bar-track"><div id="bar-cost-mono" class="bar-fill mono" style="width:100%"></div></div>
+          </div>
+        </div>
+      </div>
+      <p id="cmp-note" class="compare-note">Монолитный промпт смешивает сбор данных, генерацию и самопроверку в одном контексте: при таймауте API или галлюцинации весь ответ ломается целиком. В рое каждый агент решает узкую задачу, а Critic и circuit-breaker ловят ошибки до выдачи пользователю.</p>
+    </div>
+  </div>
+
+  <div class="export-panel">
+    <div class="export-top">
+      <div class="export-copy">
+        <h2>Экспорт рабочего оркестратора на Python</h2>
+        <p>Генерирует готовый к запуску <code>swarm_pipeline.py</code> на стандартном <code>asyncio</code> с вашей текущей топологией, лимитом ретраев, circuit-breaker и настройкой fallback-модели. Без сторонних зависимостей.</p>
+        <div id="export-tags" class="export-tags"></div>
+      </div>
+      <div class="export-actions">
+        <button type="button" id="btn-download-py" class="btn">Скачать swarm_pipeline.py ↓</button>
+        <button type="button" id="btn-copy-py" class="btn outline">Копировать код</button>
+        <button type="button" id="btn-toggle-code" class="btn outline" aria-expanded="false">Показать код</button>
+      </div>
+    </div>
+    <div id="code-preview-wrap" class="code-preview-wrap" hidden>
+      <div class="code-preview-head">
+        <span>swarm_pipeline.py</span>
+        <span>Python 3.10+ · asyncio</span>
+      </div>
+      <pre id="code-preview" class="code-preview"></pre>
+    </div>
+  </div>
+
+  <div class="steps">
+    <article>
+      <span>01</span>
+      <h2 class="minor">Зачем рой вместо одного промпта</h2>
+      <p>Когда в один системный промпт складывают аналитику, расчёты, проверку формата и редактуру, модель теряет детали и ошибается в схеме. Разделение ролей даёт предсказуемый JSON и понятную отладку.</p>
+    </article>
+    <article>
+      <span>02</span>
+      <h2 class="minor">Отказоустойчивость в продакшне</h2>
+      <p>Внешние API периодически отдают 502 и таймауты. Circuit-breaker изолирует проблемный вызов, ретраи с backoff сглаживают кратковременный сбой, а fallback-модель доводит задачу до ответа.</p>
+    </article>
+    <article>
+      <span>03</span>
+      <h2 class="minor">Что переносится в реальный проект</h2>
+      <p>Тот же граф работает в Telegram-ботах, парсерах карточек WB/Ozon, системах контроля звонков и внутренних ассистентах. Подключается к OpenAI, Claude, DeepSeek или локальному vLLM.</p>
+    </article>
+  </div>
+
+  <div class="caseend">
+    <a class="btn" href="index.html?project=swarm-arena#brief">Обсудить мультиагентную систему · от 8 000 ₽</a>
+    <a class="backlink" href="pdf.html">Далее · Прайсы в Excel →</a>
+  </div>
+</section>
+</main>
+
+<footer class="wrap"><b>Руслан Халматов</b><span>Москва · Удалённо · Самозанятый</span><a href="https://t.me/ruslaann">Telegram ↗</a><a href="https://github.com/Ruslan040107">GitHub ↗</a><a href="#">Наверх ↑</a></footer>
+</body>
+</html>

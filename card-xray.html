@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Рентген карточек WB и Ozon - Руслан Халматов</title>
+  <meta name="description" content="Бесплатная проверка карточек WB и Ozon прямо в браузере: тепловая карта внимания, перекрытия плашками маркетплейсов, тест прищуривания и лента выдачи.">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="portfolio.css?v=4">
+  <link rel="stylesheet" href="studio.css?v=5">
+  <link rel="stylesheet" href="card-xray.css?v=1">
+  <link rel="icon" href="mark.svg">
+  <script src="theme.js"></script>
+  <script defer src="studio.js?v=4"></script>
+  <script defer src="card-xray.js?v=1"></script>
+  <link rel="canonical" href="https://ruslan040107.github.io/ai-bots-portfolio/card-xray.html">
+  <link rel="alternate" hreflang="ru" href="https://ruslan040107.github.io/ai-bots-portfolio/card-xray.html">
+  <link rel="alternate" hreflang="en" href="https://ruslan040107.github.io/ai-bots-portfolio/card-xray-en.html">
+  <meta property="og:title" content="Рентген карточек WB и Ozon - Руслан Халматов">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ruslan040107.github.io/ai-bots-portfolio/card-xray.html">
+  <meta property="og:image" content="https://ruslan040107.github.io/ai-bots-portfolio/img/wb_serum_vitc_2k.png">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tg" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.87 3.2c-.35-.3-.93-.23-1.42-.05L2.6 10.1c-1.24.48-1.2 1.21-.18 1.55l4.6 1.46 10.72-6.75c.5-.3.93-.14.55.23l-8.74 7.9-.33 4.65c.48 0 .69-.21.96-.47l2.27-2.2 4.72 3.48c.87.48 1.48.24 1.7-.81L22.1 4.6c.12-.65.04-1.15-.23-1.4Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.2m3.8 0h.2m3.8 0h.2M8 17h.2m3.8 0h.2m3.8 0h.2"/></symbol>
+  <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 4v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+</svg>
+<header><div class="wrap bar">
+  <a class="brand" href="index.html"><span>РХ</span>Руслан Халматов</a>
+  <nav id="menu"><a href="index.html#projects">Проекты</a><a href="index.html#gallery">Дизайн</a><a href="index.html#about">Обо мне</a><a href="index.html#calculator">Стоимость</a><a href="index.html#brief">Контакты</a></nav>
+  <div class="tools">
+    <a class="lang" href="card-xray-en.html" hreflang="en">EN</a>
+    <button class="theme" aria-label="Тёмная тема" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button>
+    <a class="contact" href="https://t.me/ruslaann" target="_blank" rel="noopener"><svg><use href="#tg"/></svg>@ruslaann</a>
+    <button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Меню"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></svg></button>
+  </div>
+</div></header>
+
+<main>
+<section class="wrap xray-page">
+  <a class="backlink" href="index.html#projects">← Все проекты</a>
+
+  <div class="xray-head">
+    <div>
+      <b class="kicker">WB / Ozon · Инструмент аудита CTR</b>
+      <h1>Рентген карточек <em>WB и Ozon</em></h1>
+      <p class="xray-lead">Загрузите обложку товара и проверьте, куда падает взгляд, перекрывают ли плашки маркетплейса текст и выделяется ли карточка в мобильной выдаче. Вся математика по пикселям работает локально в браузере - без сервера и VPN.</p>
+    </div>
+    <div class="xray-meta-pills">
+      <span class="meta-pill"><i></i>Sobel + контраст</span>
+      <span class="meta-pill"><i></i>100% в браузере</span>
+      <span class="meta-pill"><i></i>PNG-отчёт в 1 клик</span>
+    </div>
+  </div>
+
+  <div class="xray-toolbar">
+    <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-label="Загрузить карточку PNG, JPG или WebP">
+      <div class="drop-icon"><svg><use href="#upload"/></svg></div>
+      <div class="drop-copy">
+        <strong>Перетащите карточку сюда</strong>
+        <span>PNG, JPG, WebP · клик или Ctrl+V</span>
+      </div>
+      <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+    </div>
+
+    <div class="samples-strip">
+      <span class="strip-label">Или откройте реальный пример</span>
+      <div class="samples-row">
+        <button type="button" class="sample-btn active" data-sample="img/wb_serum_vitc_2k.png" data-label="Сыворотка Vitamin C">
+          <img src="img/wb_serum_vitc_2k.png" alt="">
+          <span>Сыворотка 3:4</span>
+        </button>
+        <button type="button" class="sample-btn" data-sample="img/wb_mug_main.jpg" data-label="Термокружка">
+          <img src="img/wb_mug_main.jpg" alt="">
+          <span>Термокружка 3:4</span>
+        </button>
+        <button type="button" class="sample-btn" data-sample="img/glasses_bento.jpg" data-label="Очки UV400">
+          <img src="img/glasses_bento.jpg" alt="">
+          <span>Очки 1:1</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mp-box">
+      <span class="strip-label">Интерфейс площадки</span>
+      <div class="mp-switch" role="group" aria-label="Выбор маркетплейса">
+        <button type="button" class="mp-btn active" data-mp="wb" aria-pressed="true"><span class="mp-dot"></span>Wildberries</button>
+        <button type="button" class="mp-btn" data-mp="ozon" aria-pressed="false"><span class="mp-dot"></span>Ozon</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="file-status" id="fileStatus" role="status" aria-live="polite"></div>
+
+  <div class="xray-workspace">
+    <!-- Left Column: Interactive X-Ray Stage -->
+    <div class="stage-card">
+      <div class="mode-tabs" role="tablist" aria-label="Режимы рентгена">
+        <button type="button" class="mode-tab" role="tab" data-mode="saliency" aria-selected="true">
+          <strong>Тепловая карта</strong>
+          <span>Sobel + контраст</span>
+        </button>
+        <button type="button" class="mode-tab" role="tab" data-mode="safezone" aria-selected="false">
+          <strong>Безопасные зоны</strong>
+          <span>Плашки и коллизии</span>
+        </button>
+        <button type="button" class="mode-tab" role="tab" data-mode="squint" aria-selected="false">
+          <strong>Прищуривание</strong>
+          <span>Размытие 0-8 px</span>
+        </button>
+        <button type="button" class="mode-tab" role="tab" data-mode="feed" aria-selected="false">
+          <strong>Боевая лента</strong>
+          <span>Выдача из 6 карточек</span>
+        </button>
+      </div>
+
+      <div class="stage-viewport" id="stageWrap">
+        <div class="stage-top-badges">
+          <span class="stage-pill" id="stageMeta">Загрузка...</span>
+          <span class="stage-pill" id="stageBadge">Анализ пикселей</span>
+        </div>
+
+        <div class="canvas-holder" id="canvasFrame">
+          <canvas id="stageCanvas" aria-label="Область анализа карточки"></canvas>
+        </div>
+
+        <div class="feed-stage" id="feedStage" hidden>
+          <div class="feed-phone" id="feedPhone" data-mp="wb">
+            <div class="feed-status"><span>9:41</span><span>5G · 92%</span></div>
+            <div class="feed-header">
+              <div class="feed-search">
+                <span class="feed-brand-tag" id="feedBrandTag">WB</span>
+                <span id="feedSearchText">сыворотка витамин с для лица</span>
+              </div>
+              <div class="feed-chips">
+                <span>Популярные</span>
+                <span>Рейтинг 4.7+</span>
+                <span>Скидки</span>
+                <span>Завтра</span>
+              </div>
+            </div>
+            <div class="feed-grid" id="feedGrid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls: Saliency -->
+      <div class="mode-controls" id="ctrlSaliency">
+        <div class="ctrl-row">
+          <div class="slider-group">
+            <label for="heatmapOpacity">Прозрачность карты</label>
+            <input id="heatmapOpacity" type="range" min="0" max="100" value="62">
+            <span class="slider-val" id="heatmapOpacityVal">62%</span>
+          </div>
+          <label class="check-pill">
+            <input type="checkbox" id="showHotspots" checked>
+            <span>Точки фиксации взгляда</span>
+          </label>
+        </div>
+        <div class="heat-legend">
+          <span>Фон (низкий вес)</span>
+          <div class="heat-bar" aria-hidden="true"></div>
+          <span>Максимум внимания</span>
+        </div>
+      </div>
+
+      <!-- Controls: Safe Zones -->
+      <div class="mode-controls" id="ctrlSafezone" hidden>
+        <div class="ctrl-row">
+          <label class="check-pill">
+            <input type="checkbox" id="showBadges" checked>
+            <span>Плашки интерфейса WB/Ozon</span>
+          </label>
+          <label class="check-pill">
+            <input type="checkbox" id="showCollisions" checked>
+            <span>Подсветить коллизии пикселей</span>
+          </label>
+        </div>
+        <div class="zone-pills" id="zonePills"></div>
+      </div>
+
+      <!-- Controls: Squint Test -->
+      <div class="mode-controls" id="ctrlSquint" hidden>
+        <div class="ctrl-row">
+          <div class="slider-group">
+            <label for="squintBlur">Сила размытия</label>
+            <input id="squintBlur" type="range" min="0" max="8" step="0.5" value="4">
+            <span class="slider-val" id="squintBlurVal">4.0 px</span>
+          </div>
+          <label class="check-pill">
+            <input type="checkbox" id="squintMono">
+            <span>Ч/Б контраст</span>
+          </label>
+          <label class="check-pill">
+            <input type="checkbox" id="squintThumb">
+            <span>Размер в ленте</span>
+          </label>
+        </div>
+        <div class="preset-row">
+          <button type="button" class="squint-preset" data-blur="0">0 px · Оригинал</button>
+          <button type="button" class="squint-preset" data-blur="2.5">2.5 px · Беглый взгляд</button>
+          <button type="button" class="squint-preset active" data-blur="4">4 px · Прищур</button>
+          <button type="button" class="squint-preset" data-blur="7.5">7.5 px · Скролл ленты</button>
+        </div>
+      </div>
+
+      <!-- Controls: Feed Battle -->
+      <div class="mode-controls" id="ctrlFeed" hidden>
+        <div class="ctrl-row">
+          <button type="button" class="mini-action-btn" id="shuffleFeedBtn">Перемешать позицию в выдаче</button>
+          <label class="check-pill">
+            <input type="checkbox" id="highlightMyCard" checked>
+            <span>Отметить мою карточку</span>
+          </label>
+          <span class="slider-val" id="feedStandoutBadge" style="min-width:auto">Контраст: --</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Real Objective Score & Checklist -->
+    <aside class="audit-card" aria-label="Оценка читаемости и CTR">
+      <div class="score-hero">
+        <div class="score-ring-wrap">
+          <svg class="score-ring" viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="ring-bg" cx="50" cy="50" r="42"></circle>
+            <circle class="ring-fg" id="scoreRingProgress" cx="50" cy="50" r="42" stroke-dasharray="263.89" stroke-dashoffset="263.89"></circle>
+          </svg>
+          <div class="score-num">
+            <strong id="totalScoreVal">--</strong>
+            <small>из 100</small>
+          </div>
+        </div>
+        <div class="score-copy">
+          <h2 id="scoreVerdict">Считаем метрики...</h2>
+          <p id="scoreSummary">Проверяем границы, контраст и перекрытия под интерфейс площадки.</p>
+        </div>
+      </div>
+
+      <div class="metrics-list">
+        <div class="metric-row">
+          <div class="metric-head"><strong>Безопасные зоны</strong><span id="subSafeVal">--</span></div>
+          <div class="metric-track"><div class="metric-fill" id="subSafeBar"></div></div>
+          <div class="metric-note" id="subSafeNote">Плотность контрастных деталей под плашками</div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-head"><strong>Контраст фокуса</strong><span id="subFocalVal">--</span></div>
+          <div class="metric-track"><div class="metric-fill" id="subFocalBar"></div></div>
+          <div class="metric-note" id="subFocalNote">Отделение товара от фона и динамический диапазон</div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-head"><strong>Чистота композиции</strong><span id="subClutterVal">--</span></div>
+          <div class="metric-track"><div class="metric-fill" id="subClutterBar"></div></div>
+          <div class="metric-note" id="subClutterNote">Отсутствие перегруза мелкими элементами</div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-head"><strong>Мобильная иерархия</strong><span id="subHierarchyVal">--</span></div>
+          <div class="metric-track"><div class="metric-fill" id="subHierarchyBar"></div></div>
+          <div class="metric-note" id="subHierarchyNote">Читаемость силуэта при сильном размытии</div>
+        </div>
+      </div>
+
+      <div class="checklist-block">
+        <h3>Конкретные правки по замерам</h3>
+        <ul class="checklist-items" id="checklistList"></ul>
+      </div>
+
+      <div class="audit-actions">
+        <button type="button" class="btn" id="downloadReportBtn"><svg><use href="#download"/></svg>Скачать PNG-отчёт аудита</button>
+        <a class="btn outline" href="index.html?project=design#brief">Заказать доработку карточки ↗</a>
+        <div class="report-status" id="reportStatus" role="status" aria-live="polite"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="steps xray-steps">
+    <article>
+      <span>01</span>
+      <h2 class="minor">Пиксельная математика</h2>
+      <p>Инструмент читает матрицу пикселей через Canvas ImageData, считает градиенты Собеля, локальный яркостный контраст и цветовую насыщенность без отправки файла на сторонний сервер.</p>
+    </article>
+    <article>
+      <span>02</span>
+      <h2 class="minor">Коллизии с плашками</h2>
+      <p>У Wildberries и Ozon разные зоны скидки, рейтинга и цены. Алгоритм измеряет долю высококонтрастных деталей ровно внутри этих прямоугольников и сразу подсвечивает перекрытия.</p>
+    </article>
+    <article>
+      <span>03</span>
+      <h2 class="minor">Проверка скроллом</h2>
+      <p>Покупатель в мобильном приложении смотрит на карточку меньше секунды. Тест прищуривания и 2-колоночная выдача показывают, выживает ли главный акцент среди конкурентов.</p>
+    </article>
+  </div>
+
+  <div class="caseend">
+    <a class="btn" href="index.html?project=design#brief">Обсудить дизайн карточек · от 1 500 ₽</a>
+    <a class="backlink" href="design.html">Примеры моих карточек →</a>
+  </div>
+</section>
+</main>
+
+<footer class="wrap"><b>Руслан Халматов</b><span>Москва · Удалённо · Самозанятый</span><a href="https://t.me/ruslaann">Telegram ↗</a><a href="https://github.com/Ruslan040107">GitHub ↗</a><a href="#">Наверх ↑</a></footer>
+</body>
+</html>

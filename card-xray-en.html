@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WB &amp; Ozon Card X-Ray Lab - Ruslan Khalmatov</title>
+  <meta name="description" content="Client-side computer vision lab for Wildberries & Ozon product cards: saliency heatmap, UI safe-zone collision detector, squint blur test, and mobile feed battle.">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="portfolio.css?v=4">
+  <link rel="stylesheet" href="studio.css?v=5">
+  <link rel="stylesheet" href="card-xray.css?v=1">
+  <link rel="icon" href="mark.svg">
+  <script src="theme.js"></script>
+  <script defer src="studio.js?v=4"></script>
+  <script defer src="card-xray.js?v=1"></script>
+  <link rel="canonical" href="https://ruslan040107.github.io/ai-bots-portfolio/card-xray-en.html">
+  <link rel="alternate" hreflang="ru" href="https://ruslan040107.github.io/ai-bots-portfolio/card-xray.html">
+  <link rel="alternate" hreflang="en" href="https://ruslan040107.github.io/ai-bots-portfolio/card-xray-en.html">
+  <meta property="og:title" content="WB & Ozon Card X-Ray Lab - Ruslan Khalmatov">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ruslan040107.github.io/ai-bots-portfolio/card-xray-en.html">
+  <meta property="og:image" content="https://ruslan040107.github.io/ai-bots-portfolio/img/wb_serum_vitc_2k.png">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tg" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.87 3.2c-.35-.3-.93-.23-1.42-.05L2.6 10.1c-1.24.48-1.2 1.21-.18 1.55l4.6 1.46 10.72-6.75c.5-.3.93-.14.55.23l-8.74 7.9-.33 4.65c.48 0 .69-.21.96-.47l2.27-2.2 4.72 3.48c.87.48 1.48.24 1.7-.81L22.1 4.6c.12-.65.04-1.15-.23-1.4Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.2m3.8 0h.2m3.8 0h.2M8 17h.2m3.8 0h.2m3.8 0h.2"/></symbol>
+  <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 4v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+</svg>
+<header><div class="wrap bar">
+  <a class="brand" href="index-en.html"><span>RK</span>Ruslan Khalmatov</a>
+  <nav id="menu"><a href="index-en.html#projects">Projects</a><a href="index-en.html#gallery">Design</a><a href="index-en.html#about">About</a><a href="index-en.html#calculator">Pricing</a><a href="index-en.html#brief">Contact</a></nav>
+  <div class="tools">
+    <a class="lang" href="card-xray.html" hreflang="ru">RU</a>
+    <button class="theme" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button>
+    <a class="contact" href="https://t.me/ruslaann" target="_blank" rel="noopener"><svg><use href="#tg"/></svg>@ruslaann</a>
+    <button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></svg></button>
+  </div>
+</div></header>
+
+<main>
+<section class="wrap xray-page">
+  <a class="backlink" href="index-en.html#projects">← All projects</a>
+
+  <div class="xray-head">
+    <div>
+      <b class="kicker">WB / Ozon · Client-Side CTR Audit</b>
+      <h1><em>WB &amp; Ozon</em> Card X-Ray</h1>
+      <p class="xray-lead">Drop any product cover to inspect visual attention, measure marketplace UI badge collisions, run a mobile squint test, and preview stand-out contrast inside a 2-column search feed. All pixel math runs locally in your browser - zero backend.</p>
+    </div>
+    <div class="xray-meta-pills">
+      <span class="meta-pill"><i></i>Sobel + Contrast</span>
+      <span class="meta-pill"><i></i>100% Client-Side</span>
+      <span class="meta-pill"><i></i>1-Click PNG Report</span>
+    </div>
+  </div>
+
+  <div class="xray-toolbar">
+    <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-label="Upload PNG, JPG or WebP product card">
+      <div class="drop-icon"><svg><use href="#upload"/></svg></div>
+      <div class="drop-copy">
+        <strong>Drop your product card here</strong>
+        <span>PNG, JPG, WebP · click or Ctrl+V</span>
+      </div>
+      <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+    </div>
+
+    <div class="samples-strip">
+      <span class="strip-label">Or load a real sample</span>
+      <div class="samples-row">
+        <button type="button" class="sample-btn active" data-sample="img/wb_serum_vitc_2k.png" data-label="Vitamin C Serum">
+          <img src="img/wb_serum_vitc_2k.png" alt="">
+          <span>Serum 3:4</span>
+        </button>
+        <button type="button" class="sample-btn" data-sample="img/wb_mug_main.jpg" data-label="Thermo Mug">
+          <img src="img/wb_mug_main.jpg" alt="">
+          <span>Mug 3:4</span>
+        </button>
+        <button type="button" class="sample-btn" data-sample="img/glasses_bento.jpg" data-label="UV400 Glasses">
+          <img src="img/glasses_bento.jpg" alt="">
+          <span>Glasses 1:1</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mp-box">
+      <span class="strip-label">Marketplace UI</span>
+      <div class="mp-switch" role="group" aria-label="Marketplace selector">
+        <button type="button" class="mp-btn active" data-mp="wb" aria-pressed="true"><span class="mp-dot"></span>Wildberries</button>
+        <button type="button" class="mp-btn" data-mp="ozon" aria-pressed="false"><span class="mp-dot"></span>Ozon</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="file-status" id="fileStatus" role="status" aria-live="polite"></div>
+
+  <div class="xray-workspace">
+    <!-- Left Column: Interactive X-Ray Stage -->
+    <div class="stage-card">
+      <div class="mode-tabs" role="tablist" aria-label="X-Ray inspection modes">
+        <button type="button" class="mode-tab" role="tab" data-mode="saliency" aria-selected="true">
+          <strong>Saliency Map</strong>
+          <span>Sobel + contrast</span>
+        </button>
+        <button type="button" class="mode-tab" role="tab" data-mode="safezone" aria-selected="false">
+          <strong>Safe Zones</strong>
+          <span>UI badges &amp; overlap</span>
+        </button>
+        <button type="button" class="mode-tab" role="tab" data-mode="squint" aria-selected="false">
+          <strong>Squint Test</strong>
+          <span>Live blur 0-8 px</span>
+        </button>
+        <button type="button" class="mode-tab" role="tab" data-mode="feed" aria-selected="false">
+          <strong>Feed Battle</strong>
+          <span>2-col mobile search</span>
+        </button>
+      </div>
+
+      <div class="stage-viewport" id="stageWrap">
+        <div class="stage-top-badges">
+          <span class="stage-pill" id="stageMeta">Loading...</span>
+          <span class="stage-pill" id="stageBadge">Pixel analysis</span>
+        </div>
+
+        <div class="canvas-holder" id="canvasFrame">
+          <canvas id="stageCanvas" aria-label="Card analysis canvas"></canvas>
+        </div>
+
+        <div class="feed-stage" id="feedStage" hidden>
+          <div class="feed-phone" id="feedPhone" data-mp="wb">
+            <div class="feed-status"><span>9:41</span><span>5G · 92%</span></div>
+            <div class="feed-header">
+              <div class="feed-search">
+                <span class="feed-brand-tag" id="feedBrandTag">WB</span>
+                <span id="feedSearchText">vitamin c facial serum</span>
+              </div>
+              <div class="feed-chips">
+                <span>Popular</span>
+                <span>4.7+ rating</span>
+                <span>Sale</span>
+                <span>Tomorrow</span>
+              </div>
+            </div>
+            <div class="feed-grid" id="feedGrid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls: Saliency -->
+      <div class="mode-controls" id="ctrlSaliency">
+        <div class="ctrl-row">
+          <div class="slider-group">
+            <label for="heatmapOpacity">Heatmap opacity</label>
+            <input id="heatmapOpacity" type="range" min="0" max="100" value="62">
+            <span class="slider-val" id="heatmapOpacityVal">62%</span>
+          </div>
+          <label class="check-pill">
+            <input type="checkbox" id="showHotspots" checked>
+            <span>Attention focal points</span>
+          </label>
+        </div>
+        <div class="heat-legend">
+          <span>Low weight</span>
+          <div class="heat-bar" aria-hidden="true"></div>
+          <span>Peak attention</span>
+        </div>
+      </div>
+
+      <!-- Controls: Safe Zones -->
+      <div class="mode-controls" id="ctrlSafezone" hidden>
+        <div class="ctrl-row">
+          <label class="check-pill">
+            <input type="checkbox" id="showBadges" checked>
+            <span>Show WB/Ozon UI overlays</span>
+          </label>
+          <label class="check-pill">
+            <input type="checkbox" id="showCollisions" checked>
+            <span>Highlight pixel collisions</span>
+          </label>
+        </div>
+        <div class="zone-pills" id="zonePills"></div>
+      </div>
+
+      <!-- Controls: Squint Test -->
+      <div class="mode-controls" id="ctrlSquint" hidden>
+        <div class="ctrl-row">
+          <div class="slider-group">
+            <label for="squintBlur">Blur radius</label>
+            <input id="squintBlur" type="range" min="0" max="8" step="0.5" value="4">
+            <span class="slider-val" id="squintBlurVal">4.0 px</span>
+          </div>
+          <label class="check-pill">
+            <input type="checkbox" id="squintMono">
+            <span>Grayscale check</span>
+          </label>
+          <label class="check-pill">
+            <input type="checkbox" id="squintThumb">
+            <span>Mobile thumb size</span>
+          </label>
+        </div>
+        <div class="preset-row">
+          <button type="button" class="squint-preset" data-blur="0">0 px · Crisp</button>
+          <button type="button" class="squint-preset" data-blur="2.5">2.5 px · Quick glance</button>
+          <button type="button" class="squint-preset active" data-blur="4">4 px · Squint</button>
+          <button type="button" class="squint-preset" data-blur="7.5">7.5 px · Fast scroll</button>
+        </div>
+      </div>
+
+      <!-- Controls: Feed Battle -->
+      <div class="mode-controls" id="ctrlFeed" hidden>
+        <div class="ctrl-row">
+          <button type="button" class="mini-action-btn" id="shuffleFeedBtn">Shuffle feed position</button>
+          <label class="check-pill">
+            <input type="checkbox" id="highlightMyCard" checked>
+            <span>Highlight my card</span>
+          </label>
+          <span class="slider-val" id="feedStandoutBadge" style="min-width:auto">Stand-out: --</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Real Objective Score & Checklist -->
+    <aside class="audit-card" aria-label="Readability and CTR score">
+      <div class="score-hero">
+        <div class="score-ring-wrap">
+          <svg class="score-ring" viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="ring-bg" cx="50" cy="50" r="42"></circle>
+            <circle class="ring-fg" id="scoreRingProgress" cx="50" cy="50" r="42" stroke-dasharray="263.89" stroke-dashoffset="263.89"></circle>
+          </svg>
+          <div class="score-num">
+            <strong id="totalScoreVal">--</strong>
+            <small>/ 100</small>
+          </div>
+        </div>
+        <div class="score-copy">
+          <h2 id="scoreVerdict">Computing metrics...</h2>
+          <p id="scoreSummary">Measuring edges, local contrast, and marketplace UI overlap.</p>
+        </div>
+      </div>
+
+      <div class="metrics-list">
+        <div class="metric-row">
+          <div class="metric-head"><strong>Safe-zone safety</strong><span id="subSafeVal">--</span></div>
+          <div class="metric-track"><div class="metric-fill" id="subSafeBar"></div></div>
+          <div class="metric-note" id="subSafeNote">High-contrast detail density behind UI badges</div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-head"><strong>Focal contrast</strong><span id="subFocalVal">--</span></div>
+          <div class="metric-track"><div class="metric-fill" id="subFocalBar"></div></div>
+          <div class="metric-note" id="subFocalNote">Hero subject separation and luminance range</div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-head"><strong>Visual clutter</strong><span id="subClutterVal">--</span></div>
+          <div class="metric-track"><div class="metric-fill" id="subClutterBar"></div></div>
+          <div class="metric-note" id="subClutterNote">Balance between detail and clean breathing room</div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-head"><strong>Mobile hierarchy</strong><span id="subHierarchyVal">--</span></div>
+          <div class="metric-track"><div class="metric-fill" id="subHierarchyBar"></div></div>
+          <div class="metric-note" id="subHierarchyNote">How clearly the focal silhouette survives blur</div>
+        </div>
+      </div>
+
+      <div class="checklist-block">
+        <h3>Actionable fix checklist</h3>
+        <ul class="checklist-items" id="checklistList"></ul>
+      </div>
+
+      <div class="audit-actions">
+        <button type="button" class="btn" id="downloadReportBtn"><svg><use href="#download"/></svg>Download PNG Audit Report</button>
+        <a class="btn outline" href="index-en.html?project=design#brief">Order card redesign ↗</a>
+        <div class="report-status" id="reportStatus" role="status" aria-live="polite"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="steps xray-steps">
+    <article>
+      <span>01</span>
+      <h2 class="minor">Real pixel math</h2>
+      <p>The lab reads raw pixels via Canvas ImageData and computes 3x3 Sobel edge gradients, multi-scale local luminance contrast, and chroma saliency directly in the browser without uploading files.</p>
+    </article>
+    <article>
+      <span>02</span>
+      <h2 class="minor">Marketplace collisions</h2>
+      <p>Wildberries and Ozon place discount pills, ratings, favorites, and price bars in different corners. Each overlay box is scanned for high-contrast edge density to flag real text or subject overlaps.</p>
+    </article>
+    <article>
+      <span>03</span>
+      <h2 class="minor">Scroll-speed testing</h2>
+      <p>Mobile shoppers scan search results in under half a second. The squint blur test and 2-column feed battle expose whether your cover stands out next to competing listings.</p>
+    </article>
+  </div>
+
+  <div class="caseend">
+    <a class="btn" href="index-en.html?project=design#brief">Discuss card design · from 1 500 ₽</a>
+    <a class="backlink" href="design-en.html">View card design portfolio →</a>
+  </div>
+</section>
+</main>
+
+<footer class="wrap"><b>Ruslan Khalmatov</b><span>Moscow · Remote · Self-employed</span><a href="https://t.me/ruslaann">Telegram ↗</a><a href="https://github.com/Ruslan040107">GitHub ↗</a><a href="#">Top ↑</a></footer>
+</body>
+</html>
